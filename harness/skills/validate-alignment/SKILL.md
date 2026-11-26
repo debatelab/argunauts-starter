@@ -23,7 +23,7 @@ Errors fail the check; warnings and infos do not. Exit code 0 = pass, 1 = check 
 2. Every label in an annotation item's `labels` names an existing Argdown node.
 3. Kind: labels on argument items name argument nodes; labels on claim items name claim nodes.
 4. Symmetry: an annotation item is labelled with node `L` if and only if node `L` lists that item's ID under `annotation_ids` for that file.
-5. Edge direction: each annotated `supports`/`attacks` between labelled items appears in `map.argdown` as an edge of that kind and direction between their nodes (framework E.1). An attack on a node that supports the target counts, and so does a path through a claim node: `a +> [I] -> b` for an attack, `a +> [I] +> b` for a support (`argdown-mapping.md [MAP-RELATIONS-VIA-CLAIMS]`).
+5. Edge direction: each annotated `supports`/`attacks` between labelled items appears in `map.argdown` as an edge of that kind and direction between their nodes (framework E.1). An attack on a supporter of the target counts (`a -> X`, `X +> b`), and so does a path through a claim node: `a +> [I] -> b` for an attack, `a +> [I] +> b` for a support (`argdown-mapping.md [MAP-RELATIONS-VIA-CLAIMS]`).
 6. Grounding: each map edge follows from the logical relations declared in the argument files (`argdown-reconstruction.md [RECON-GROUNDING-RELATIONS]`); statements are matched by title; relations in the map and inferences never count.
 
 | Edge | Grounding checked | Grounded by logical relations declared in |

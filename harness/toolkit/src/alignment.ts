@@ -231,8 +231,8 @@ const SUPPORT = ["support", "entails"], ATTACK = ["attack", "undercut", "contrar
 /**
  * Map edges against annotated relations: an annotated `supports`/`attacks` between two
  * labelled spans should appear in map.argdown as an edge of that kind and direction
- * between their nodes. An attack on a node that supports the target counts, and so does a
- * path through a claim node: `a +> [I] -> b` for an attack, `a +> [I] +> b` for a support.
+ * between their nodes. An attack on a supporter of the target counts (`a -> X`, `X +> b`), and
+ * so does a path through a claim node: `a +> [I] -> b` for an attack, `a +> [I] +> b` for a support.
  */
 export async function edgeDirections(spans: Map<string, Spans | null>, p: Paths): Promise<Result[]> {
   const mapFile = join(p.entrypoint.replace(/main\.argdown$/, ""), "map.argdown");
