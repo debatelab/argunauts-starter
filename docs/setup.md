@@ -142,7 +142,7 @@ Annotations match text against the corpus. After this step the corpus doesn't ch
 | `approve_breaking_changes` | `false` (shipped; no questions during the run; required for an unattended run) or `true` (the user approves breaking spec changes) |
 | `screening` | `{enabled: false}` without a decision server, to keep the run quiet; otherwise leave as is |
 
-Also, in `README.md`, replace `[YOUR_PROJECT_TITLE]` in the title, and `debatelab/argunauts-starter` in the badge links below it with `<owner>/<name>`.
+Also, in `README.md`, replace `[YOUR_PROJECT_TITLE]` in the title, and `debatelab/argunauts-starter` in the CI and Codespaces badge links below it with `<owner>/<name>`. Leave the "Built with argunauts-starter" badge as it is.
 
 For the exegetic or constructive profile, or other tailoring, the user runs the onboarding agent in step 7. It interviews them and writes the spec. Don't edit the spec body yourself.
 
