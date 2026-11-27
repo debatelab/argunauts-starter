@@ -176,4 +176,5 @@ every role for the artifacts it owns.
   contain no history: no "attempted and removed", "previously", session ids,
   review ids or old→new label lists. A decision that must stay traceable goes
   to the plan as one line, or to an RFC; git keeps the history. Remove a note
-  once it is outdated or superseded.
+  once it is outdated, answered or superseded; a status label names the
+  current stage.

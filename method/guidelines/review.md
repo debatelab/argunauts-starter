@@ -53,7 +53,7 @@ Every point carries evidence (`corpus:line` against `work` file and ID).
 | Near-duplicates | Arguments or theses that differ in wording only |
 | Level mixing | Nodes that refer to other arguments or statements and could be recast on the object level; verdict hubs; bare verdicts marked or mapped as arguments or claims (`argdown-core.md` [CORE-OBJECT-LEVEL], [CORE-NO-BARE-VERDICTS]; `annotation.md` §6.1) |
 | Comment bulk | Comments and header notes with history, or outdated and superseded notes (`invariants.md` [LEAN-COMMENTS]) |
-| Stale plan | Outdated or superseded tasks, notes and lessons in `work/plan.md`, `work/LESSONS_LEARNED.md` |
+| Stale state | Status labels (SKETCH, draft), open questions and notes that no longer match the artifacts: headers of `work/synopsis.md` and `work/reconstructions/*`, `work/plan.md`, `work/LESSONS_LEARNED.md` |
 | Label drift | Labels and titles no longer match what the text says |
 | Overclaiming | Plan or reports cite checks as green without their output |
 
@@ -68,7 +68,7 @@ Every point carries evidence (`corpus:line` against `work` file and ID).
 | Screen verdicts | Every flag with a one-line verdict, kept or dismissed; kept findings cite the screen result and the corpus line |
 | Decisions | The reconstruction decisions the CAA rests on (main thesis, partition, granularity, charity, what is left out); per finding, the decision it traces to |
 | Minor revisions | Fixes within the current decisions: target file · change · evidence · priority |
-| Simplifications | Merges, collapses and deletions from critic phase d and the flaws Accumulation, Near-duplicates, Comment bulk: target file · change · evidence |
+| Simplifications | Merges, collapses and deletions from critic phase d and the flaws Accumulation, Near-duplicates, Comment bulk, Stale state: target file · change · evidence |
 | Major revisions | Changes to a decision: decision affected · what is wrong with it · alternative · what must be redone · priority |
 | Rejected major revisions | Per major revision the project-manager rejected: confirmed or upheld · evidence |
 | Tooling feedback | `invariants.md` §3 |
