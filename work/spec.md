@@ -142,7 +142,7 @@ Minor decisions and deliberation may be documented in commit messages or left un
 project-specific CUE constraints (tighten-only), never relax shipped checks. -->
 
 Some structural and alignment requirements from this RRS are (partly)
-expressed as CUE constraints: `method/schemas/argdown.cue` + `work/constraints/argdown.specs.cue` (`just map-validate`) and `method/schemas/annotation.cue` + `work/constraints/annotation.specs.cue` (`just annotation-validate`). The project files also
+expressed as CUE constraints: `method/schemas/argdown.cue` + `work/constraints/argdown.specs.cue` (`just map-validate`) and `method/schemas/annotation.cue` + `work/constraints/annotation.specs.cue` (if present; `just annotation-validate`). The project files also
 serve as a place for temporary, project- or sprint-specific checks that
 are useful to enforce automatically. When stable requirements change
 and are amenable to automatic checking, contributors are encouraged to
@@ -222,6 +222,6 @@ Annotations, argument maps, and logical reconstructions shall be tightly aligned
 Mechanical checks (all run by `just all-validate`): cross-linking and label consistency are checked by
 `just alignment-validate`; annotation-text fit by
 `just annotation-validate`; structural constraints on
-Argdown exports by `method/schemas/argdown.cue` + `work/constraints/argdown.specs.cue` (`just map-validate`) and on annotation files by `method/schemas/annotation.cue` + `work/constraints/annotation.specs.cue` (`just annotation-validate`). Grounding of
+Argdown exports by `method/schemas/argdown.cue` + `work/constraints/argdown.specs.cue` (`just map-validate`) and on annotation files by `method/schemas/annotation.cue` + `work/constraints/annotation.specs.cue` (if present; `just annotation-validate`). Grounding of
 map edges (`argdown-reconstruction.md [RECON-GROUNDING-RELATIONS]`) is checked by
 `just alignment-validate`; edges with unreconstructed arguments are not checked.
