@@ -71,6 +71,11 @@ The standard seam spine (`invariants.md §3`), here against the reconstructions.
    now needs — do **not** edit the reconstruction. Emit a precise change request
    (which argument, which premise to add/split, why) to the **project-manager**,
    who schedules it for the reconstructor (`invariants.md §3`).
+   Likewise, where you remove an edge that mirrors an annotated
+   `supports`/`attacks`, or change its direction or kind, request the matching
+   annotation change (which file, item and relation, why) from the
+   project-manager, for the annotator: annotations and map must agree
+   (`work/spec.md` → Alignment).
 
    | Result | Fix |
    |---|---|
