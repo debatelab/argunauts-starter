@@ -76,6 +76,7 @@ The standard seam spine (`invariants.md §3`), here against the reconstructions.
    |---|---|
    | `ungrounded`, "it follows with …: declare it in the argument file of …" | Request the named relations in that file (reconstructor, via project-manager), if they hold |
    | `ungrounded`, "split <X> after [I]" | Request the split (reconstructor, via project-manager); then move the edge to the new part |
+   | `ungrounded`, "if it holds …, declare `[S] … [T]` in the argument file of …" (claim-to-claim edge) | Request that relation in the named file (reconstructor, via project-manager), if it holds; otherwise revise the edge (you) |
    | `ungrounded`, no hint | Revise the edge (you), or request a relation that holds (reconstructor, via project-manager) |
    | `grounding-skipped` | Report to the project-manager; the reconstructor fixes the named relations first |
 
