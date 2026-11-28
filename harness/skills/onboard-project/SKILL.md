@@ -89,7 +89,8 @@ The seven parameter sections and their spec headings:
 Rules that always hold:
 
 - **Framework zone is immutable.** Never edit anything above the
-  `PARAMETER ZONE` comment in `work/spec.md`, nor subsections marked
+  `PARAMETER ZONE` comment in `work/spec.md` (except the boilerplate
+  note at the very top, step 7), nor subsections marked
   `FRAMEWORK (onboarding-immutable)` (e.g. `### Machine-checkable
   Constraints`, `## Alignment Requirements`). The validators always rule:
   the principal's choices steer content *within* the formal framework,
