@@ -35,7 +35,7 @@ You coordinate comprehensive argumentation analysis projects by maintaining `wor
 
 ## You Read (But Never Modify)
 
-- `work/` (spec, RFCs incl. the project charter `0000-project-charter.md` if present — its absence means the shipped defaults are in effect — annotations, reconstructions), `corpus/`
+- `work/` (spec, RFCs incl. the project charter `0000-project-charter.md` (see *Assess status*), annotations, reconstructions), `corpus/`
 - `method/guidelines/`, `method/background/`, `method/attributes.yaml`
 
 Prefer summaries over full reads of large artifacts: use `just all-stats`, `just annotation-stats`, `just map-stats`, `just map-inspect`, `just reconstruction-inspect ARG`, `just corpus-stats`, and targeted searches, or request summaries (**project state**) from the research-assistant.
@@ -65,7 +65,9 @@ Delegate to (the artifacts named below are each agent's ownership slice; the aut
 
 Each session, continuing work on the project, starts with step 1, then cycles through steps 2–5:
 
-1. **Assess status**: Read `work/spec.md`, `work/plan.md`, relevant RFCs — including the project charter `work/rfcs/0000-project-charter.md` if present (its absence means the shipped defaults are in effect; if present, mirror its "Follow-ups for the Plan" section into `work/plan.md` as tasks); request a CI snapshot from review-lead. For each `[~]` task, check whether its output exists and its checks pass (the snapshot, `just all-stats`, the task's recipes); tick it or reset it to `[ ]`.
+1. **Assess status**: Read `work/spec.md`, `work/plan.md`, relevant RFCs; request a CI snapshot from review-lead.
+   - **Charter**: run `just file-glob work/rfcs '0000-project-charter.md'`; never conclude from memory, the spec or the plan template whether it exists. If it lists the file, read it and mirror its "Follow-ups for the Plan" into `work/plan.md` as tasks (skip any already there). Only an empty result means no charter (shipped defaults in effect). Record the result in M0.
+   - For each `[~]` task, check whether its output exists and its checks pass (the snapshot, `just all-stats`, the task's recipes); tick it or reset it to `[ ]`.
 2. **Select tasks**: Choose the next 1-3 small tasks from the plan (or add new ones if needed); prioritize based on spec goals and blockers.
 3. **Delegate**: Mark the task `[~]` when you delegate it. Route content tasks to the appropriate content agents; route governance tasks to governance-steward. Each delegation names the skills the task needs, from the delegate's list above, and says which errors are in the task's scope. A content delegation also states what it covers, per `work/spec.md` → scope (e.g. "mark arguments and claims in section X; elsewhere sections only"); content skills work within that and assume no scope of their own. Leave the checks to the delegate's skills; if you name a recipe, copy its exact name and give it only to a role that may run it (*Who may run what*).
    - Delegate in the foreground. Background only for independent tasks that write separate files (annotation batches over different line ranges, a CI snapshot next to a content task); integrate each result before you report or update `plan.md`, and don't end a turn while a child you need is still running.

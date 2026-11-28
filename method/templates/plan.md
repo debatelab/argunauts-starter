@@ -29,7 +29,7 @@ Milestones count as reached only when the named validators are green (definition
 
 **Restructuring milestones.** An accepted major revision opens one: `R<n> <what changes>`, with the current `just all-stats` and the numbers you expect to drop. While it is open, validate checks may be red; lint stays green. It closes when `just all-validate` is green again and the review-lead confirms the finding is resolved; a consolidation pass follows.
 
-- [ ] **M0** Project initialized (corpus normalization checked, working files in place) — `just corpus-lint` green; project charter `work/rfcs/0000-project-charter.md` consulted if present (its absence means the shipped spec defaults are in effect)
+- [ ] **M0** Project initialized (corpus normalization checked, working files in place) — `just corpus-lint` green; charter checked with `just file-glob work/rfcs '0000-project-charter.md'` (note the result here); if it exists, its "Follow-ups for the Plan" are tasks in this plan
 - [ ] **M1** Corpus surveyed, key issues identified (coarse synopsis)
 - [ ] **M2** First aligned slice (annotations + argument map) — `just annotation-lint`, `just annotation-validate`, `just map-lint`, `just map-validate`, `just alignment-validate` green
 - [ ] **M3** First end-to-end slice (1–3 reconstructions, grounded, no formalization) — M2 validators plus `just reconstruction-lint`, `just reconstruction-validate` green

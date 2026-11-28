@@ -13,8 +13,8 @@ This boilerplate is a complete, valid specification (the "systematic"
 profile) — the project runs with it as shipped. To tailor it, run the
 optional onboarding agent before content work starts: it interviews the
 principal (onboard-project skill) and compiles their choices into this
-file and the project charter (work/rfcs/0000-project-charter.md; absent
-charter = shipped defaults in effect). Once content work exists, spec
+file and the project charter (work/rfcs/0000-project-charter.md). Once
+content work exists, spec
 changes go through the governance-steward's RFC route instead.
 -->
 
