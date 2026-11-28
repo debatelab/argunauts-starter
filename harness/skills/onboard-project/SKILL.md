@@ -126,6 +126,11 @@ Procedure:
    `method/templates/charter-template.md`: profile, corpus
    note, the approval setting, one Section Decision row per section
    (answer verbatim), one Compiled Sources entry per source.
+7. **Boilerplate note**: replace the HTML comment at the top of
+   `work/spec.md` ("This boilerplate is a complete, valid
+   specification …") with one line: `<!-- Tailored by onboarding; decisions
+   and follow-ups in work/rfcs/0000-project-charter.md. Spec changes go
+   through the governance-steward's RFC route. -->`
 
 ## 4. Approval
 
