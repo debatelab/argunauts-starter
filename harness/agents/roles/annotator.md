@@ -16,7 +16,7 @@ Load the skill for each step before you start it (Your Operations); a new annota
 
 ## You Read
 
-- `work/` (spec, plan, map and reconstructions — for alignment), `corpus/*` (selected source texts)
+- `work/` (spec, plan, synopsis, map and reconstructions), `corpus/*` (selected source texts)
 - `method/examples/censorship/` (reference example — imitate it; flag conflicts with guidelines instead of improvising)
 - `method/guidelines/annotation.md` (annotation style guide)
 - `method/schemas/annotation.cue` (schema of annotation files; IDs), `method/schemas/annotation.xsd` (schema of renderings)

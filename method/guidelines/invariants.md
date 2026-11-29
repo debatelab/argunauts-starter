@@ -106,7 +106,11 @@ plan as a follow-up task for the owning agent. An agent revises only what it
 owns and reports needed sibling edits as ordinary feedback. *Enforced by:
 sandbox* (the edit boundary) *+ convention* (the routing).
 
-Revision is the normal flow, not an exception: insight from any stage may
+Work from the current state: what other artifacts say about your target
+(synopsis, annotations, map, reconstructions) is your working hypothesis,
+weighed against the corpus as your delegation and `work/spec.md` → *Accuracy*
+say. Where your reading departs from it, report the departure as a request;
+don't depart silently. Revision is the normal flow, not an exception: insight from any stage may
 require changing an earlier artifact. Report such needs; never preserve an
 earlier decision merely because later work depends on it. Red checks while a
 revision is under way mark work still to do, not a wrong revision.
