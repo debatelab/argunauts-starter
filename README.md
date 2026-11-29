@@ -11,9 +11,6 @@
 
 </div>
 
-> [!WARNING]
-> ARCHIVED! Project has moved to [https://github.com/debatelab/argunauts-starter](debatelab/argunauts-starter)
-
 A team of AI agents that analyses the argumentation in your texts. You put source texts in `corpus/`; the agents produce, in `work/`:
 
 1. **Annotations**: the texts divided into sections, arguments and claims, with the supports and attacks between them.
