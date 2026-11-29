@@ -14,8 +14,12 @@
  * Scope: runs only if the file has a formalized argument (a PCS member with a
  * formula; D12); relations involving arguments and undercuts are ignored.
  *
+ * Declarations: this file's, plus request.relationDeclarations (symbol ->
+ * declaration line, from the other argument files) for every symbol this file
+ * does not declare (RFC 0019 D2). Validity and relevance stay per argument.
+ *
  * Output: response.relationValidation = ValidationResult[]
- *   checkType: formalization.relation-fails | -unknown | -unchecked | formula-clash
+ *   checkType: formalization.relation-fails | -error | -unknown | -unchecked | formula-clash
  */
 
 import { IArgdownPlugin, IArgdownRequest, IArgdownResponse, IArgdownLogger } from "@argdown/core";
@@ -25,13 +29,16 @@ import { Z3Service } from "../src/lib/z3-service";
 const SYMBOL: Record<string, string> = { support: "+>", attack: "->", contradictory: "><" };
 const squash = (f: string) => f.replace(/\s+/g, " ").trim();
 
+/** The symbol a declaration line declares: `(declare-const geo Option)` -> `geo`. */
+export const declaredSymbol = (line: string): string | undefined => /^\(\s*\S+\s+([^\s()]+)/.exec(line.trim())?.[1];
+
 export class RelationCheckerPlugin implements IArgdownPlugin {
   name = "RelationCheckerPlugin";
 
   constructor(public z3Service: Z3Service) {}
 
   runAsync = async (
-    _request: IArgdownRequest,
+    request: IArgdownRequest,
     response: IArgdownResponse,
     _logger: IArgdownLogger,
   ): Promise<void> => {
@@ -79,7 +86,10 @@ export class RelationCheckerPlugin implements IArgdownPlugin {
         }
       }
     }
-    const decls = Object.keys(declarations);
+    const local = new Set(Object.keys(declarations).map(declaredSymbol));
+    const imported = Object.entries(((request as any).relationDeclarations ?? {}) as Record<string, string>)
+      .filter(([sym]) => !local.has(sym)).map(([, line]) => line);
+    const decls = [...Object.keys(declarations), ...imported];
     let unchecked = 0;
 
     for (const rel of (r.relations ?? []) as any[]) {
@@ -105,13 +115,17 @@ export class RelationCheckerPlugin implements IArgdownPlugin {
       const unknown = (error?: string) => push("formalization.relation-unknown", "warning",
         `${text}: Z3 could not decide${error ? ` (${error})` : ""}; simplify the formulas (quantifiers, sorts)`);
       const fail = (why: string) => push("formalization.relation-fails", "error", `${text}: ${why}`);
+      const rejected = (z3Error?: string) => push("formalization.relation-error", "error",
+        `${text}: Z3 rejected the query (${z3Error ?? "no message"}); declare the symbol in this file, or check the inline formula`);
 
       if (rel.relationType === "contradictory") {
         const q = await this.z3Service.checkSat(decls, [`(or (and ${A} ${B}) (and (not ${A}) (not ${B})))`]);
         if (q.status === "unsat") continue;
+        if (q.status === "error") { rejected(q.error); continue; }
         if (q.status === "unknown") { unknown(q.error); continue; }
         const both = await this.z3Service.checkSat(decls, [`(and ${A} ${B})`]);
-        if (both.status === "unknown") unknown(both.error);
+        if (both.status === "error") rejected(both.error);
+        else if (both.status === "unknown") unknown(both.error);
         else if (both.status === "unsat") fail(`${name(a)} and ${name(b)} cannot both be true but can both be false (contrary, not contradictory); use \`->\` instead of \`><\``);
         else fail(`${name(a)} and ${name(b)} can both be true (compatible, not contradictory); correct a formula, or remove the relation if it does not hold`);
         continue;
@@ -119,6 +133,7 @@ export class RelationCheckerPlugin implements IArgdownPlugin {
       const query = rel.relationType === "attack" ? `(and ${A} ${B})` : `(and ${A} (not ${B}))`;
       const q = await this.z3Service.checkSat(decls, [query]);
       if (q.status === "unsat") continue;
+      if (q.status === "error") { rejected(q.error); continue; }
       if (q.status === "unknown") { unknown(q.error); continue; }
       fail(rel.relationType === "attack"
         ? `${name(a)} and ${name(b)} can both be true (not contrary); correct a formula, or remove the relation if it does not hold`

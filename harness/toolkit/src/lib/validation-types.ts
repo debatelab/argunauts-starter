@@ -14,7 +14,7 @@
  */
 export type CheckType =
   | "tree" | "syntax" | "validity" | "relevance" | "generic"
-  | "formalization.relation-fails" | "formalization.relation-unknown"
+  | "formalization.relation-fails" | "formalization.relation-error" | "formalization.relation-unknown"
   | "formalization.relation-unchecked" | "formalization.formula-clash"
   | "formalization.gloss-missing";
 export type Status = "pass" | "error" | "warning" | "info";

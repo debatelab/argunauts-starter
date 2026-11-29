@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { basename, dirname, normalize, relative } from "node:path";
 import { argdown } from "@argdown/node";
 import { FilterByArgumentLabelPlugin } from "../argdown-plugins/filter-by-argument-plugin.ts";
-import { RelationCheckerPlugin } from "../argdown-plugins/relation-checker-plugin.ts";
+import { declaredSymbol, RelationCheckerPlugin } from "../argdown-plugins/relation-checker-plugin.ts";
 import { RelevanceCheckerPlugin } from "../argdown-plugins/relevance-checker-plugin.ts";
 import { SyntaxValidatorPlugin } from "../argdown-plugins/syntax-validator-plugin.ts";
 import { TreeValidatorPlugin } from "../argdown-plugins/tree-validator-plugin.ts";
@@ -64,10 +64,32 @@ export interface RawCheck {
   results: ValidationResult[]; // plugin output, unfiltered, in OUTPUTS order
 }
 
-/** Runs the given plugin steps on one Argdown file (optionally only on argument `argument`); raw plugin output. */
-export async function checkFileRaw(file: string, steps: string[], argument?: string): Promise<RawCheck> {
+/** Symbol -> declaration line, from every statement in `files`; a symbol declared differently in two places is left out (RFC 0019 D2). */
+export async function declarationIndex(files: string[]): Promise<Record<string, string>> {
+  const index = new Map<string, string | null>();
+  for (const f of files) {
+    for (const st of Object.values<any>((await loadArgdown(f)).statements ?? {})) {
+      for (const m of st.members ?? []) {
+        for (const line of Object.keys(m.data?.declarations ?? {})) {
+          const sym = declaredSymbol(line);
+          if (!sym) continue;
+          const squashed = line.replace(/\s+/g, " ").trim();
+          const seen = index.get(sym);
+          index.set(sym, seen === undefined || seen === squashed ? squashed : null);
+        }
+      }
+    }
+  }
+  return Object.fromEntries([...index].filter((e): e is [string, string] => e[1] !== null));
+}
+
+/**
+ * Runs the given plugin steps on one Argdown file (optionally only on argument `argument`); raw plugin output.
+ * `declarations` (from `declarationIndex`) supplements the file's own in the relation check.
+ */
+export async function checkFileRaw(file: string, steps: string[], argument?: string, declarations?: Record<string, string>): Promise<RawCheck> {
   if (steps.some((s) => s !== "validate-tree")) await ensureZ3();
-  const response = await loadArgdown(file, ["filter-by-argument", ...steps], { argument });
+  const response = await loadArgdown(file, ["filter-by-argument", ...steps], { argument, relationDeclarations: declarations });
   const exceptions: any[] = response.exceptions ?? [];
   const args = Object.entries<any>(response.arguments ?? {}).filter(([, a]) => (a.pcs?.length ?? 0) > 0).map(([t]) => t);
   return {
@@ -82,8 +104,8 @@ export async function checkFileRaw(file: string, steps: string[], argument?: str
  * Runs the given plugin steps on one Argdown file (optionally only on argument
  * `argument`) and maps the plugins' ValidationResults to diagnostics.
  */
-export async function checkFile(file: string, steps: string[], argument?: string): Promise<Result[]> {
-  const raw = await checkFileRaw(file, steps, argument);
+export async function checkFile(file: string, steps: string[], argument?: string, declarations?: Record<string, string>): Promise<Result[]> {
+  const raw = await checkFileRaw(file, steps, argument, declarations);
   if (raw.exceptions.length > 0) {
     return raw.exceptions.map((e) => ({ id: "argdown.syntax", file, line: e.startLine, severity: "error", message: e.message }));
   }
@@ -179,8 +201,9 @@ function checkCommand(usage: string, help: string, check: string, artifact: stri
       const input = argOf(args);
       const { files, argument } = await select(args, input);
       const skip = artifact === "formalization" && loadSpec(args.paths).formalize === "selected";
+      const declarations = steps.includes("check-relations") ? await declarationIndex(reconstructionFiles(args)) : undefined;
       const results: Result[] = [];
-      for (const f of files) results.push(...(await checkFile(f, skip ? ["skip-unformalized", ...steps] : steps, argument)));
+      for (const f of files) results.push(...(await checkFile(f, skip ? ["skip-unformalized", ...steps] : steps, argument, declarations)));
       if (global && !input) results.push(...(await global(files)));
       return report(artifact, check, results, { files: files.length });
     },

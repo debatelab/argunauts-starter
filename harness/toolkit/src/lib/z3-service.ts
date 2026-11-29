@@ -46,7 +46,8 @@ export interface Z3Output {
 }
 
 export interface SatOutput {
-  status: "sat" | "unsat" | "unknown";
+  /** "unknown": Z3 could not decide or timed out; "error": Z3 rejected the script (RFC 0019 D1) */
+  status: "sat" | "unsat" | "unknown" | "error";
   error?: string;
 }
 
@@ -181,8 +182,8 @@ export class Z3Service {
    *
    * @param declarations - Pre-formatted declaration strings, e.g. ["(declare-const p Bool)"]
    * @param assertions - Raw SMTLIB formulas, each asserted as is
-   * @returns status "sat" | "unsat" | "unknown"; a Z3 error (e.g. bad syntax)
-   *   or a timeout gives "unknown" with `error` set
+   * @returns status "sat" | "unsat" | "unknown" | "error"; a timeout gives "unknown",
+   *   a Z3 error (e.g. bad syntax, undeclared symbol) gives "error", both with `error` set
    */
   async checkSat(
     declarations: string[],
@@ -196,7 +197,7 @@ export class Z3Service {
     ];
     const result = await this.runZ3(this.buildScript(lines));
     if (result.error) {
-      return { status: "unknown", error: result.error };
+      return { status: result.error === "timeout" ? "unknown" : "error", error: result.error };
     }
     return { status: result.status };
   }

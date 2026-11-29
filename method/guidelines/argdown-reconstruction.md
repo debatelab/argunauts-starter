@@ -59,7 +59,7 @@ Shape of the metadata JSON (per premise or conclusion):
 - `formula` is required on every premise and conclusion of an argument as soon as one of them carries formalization metadata; an argument without any is unformalized.
 - `declarations` is optional and may be omitted or empty if all required symbols are declared elsewhere in the same argument.
 - Each argument is checked on its own: declare every symbol an argument uses, once, at its first occurrence in that argument. A symbol used in several arguments, in the same file or not, is declared in each, with the identical declaration line and the same meaning.
-- Inline relation targets in argument files may carry `formula` and `declarations` in this file's vocabulary. One formula per title per file: a bare target reuses it; a different second formula is `formalization.formula-clash`.
+- Inline relation targets in argument files may carry `formula` and `declarations` in this file's vocabulary. One formula per title per file: a bare target reuses it; a different second formula is `formalization.formula-clash`. The relation check also uses the declarations of the other argument files: a symbol of an inline target that another argument file declares needs no declaration here. A symbol declared nowhere, or declared differently in two files, gives `formalization.relation-error`.
 - A declared logical relation (`><`, `->`, `+>`) is checked by `formalization validate` once both sides carry a formula. Formalizing inline targets is optional and belongs to the formalization pass. A `><` that only holds as contrary fails with "use `->`".
 
 Good:

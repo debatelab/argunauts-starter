@@ -189,7 +189,8 @@ into each bundle (`schema.json`). It covers `manifest.json` and
 
 `checks/verdicts.json` records `pass`, `fail` or `skipped` per argument
 (keyed by Argdown title) and `pass`, `fail`, `unchecked` or `skipped` per
-map edge.
+map edge. Amended by RFC 0019 (bundle schema 2): `relations` may also be
+`unknown` (Z3 could not decide); warnings no longer make it `fail`.
 
 Not included: screen results (model-based, not reproducible, reviewed
 anyway); judgment questions beyond their count; lint diagnostics beyond
