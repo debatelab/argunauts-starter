@@ -142,6 +142,8 @@ _Audience: mappers (primary), reconstructors (must not break)_
 
 At the **first occurrence** of each claim or argument node, attach a small YAML metadata block with an `annotation_ids` field that maps annotation files (`work/annotations/<doc>.yml`) to lists of item IDs. Do not repeat or change this metadata on later references to the same node.
 
+Attach it once the annotation file has an item for the node. A map built before the annotations (systematic and constructive plans) carries no `annotation_ids` yet; they are added at the annotation milestone.
+
 IDs are defined in the annotation file (e.g. `C-softdrugs-legal`, `A-no-harm`; ID form: `method/schemas/annotation.cue`, `method/guidelines/annotation.md`).
 
 Shape of the annotation YAML (per claim or argument node):

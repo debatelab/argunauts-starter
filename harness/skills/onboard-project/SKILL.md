@@ -1,6 +1,6 @@
 ---
 name: onboard-project
-description: Tailor the boilerplate work/spec.md to the principal's needs — onboarding role only. Interview the principal directly, compile their choices directly into work/spec.md and the project charter, get approval. Optional; the shipped spec is a complete systematic-profile spec and the project runs without onboarding. Only admissible on a virgin workspace (no annotations or reconstructed arguments yet).
+description: Tailor the boilerplate work/spec.md to the principal's needs — onboarding role only. Interview the principal directly, compile their choices directly into work/spec.md and the project charter, get approval. Optional; the shipped spec is a complete systematic-profile spec and the project runs without onboarding. Only admissible on a virgin workspace (no plan, synopsis, annotations, map or reconstructed arguments yet).
 ---
 
 # Onboard Project (Onboarding Role)
@@ -25,14 +25,21 @@ unlocking.
 ## 0. Guard: virgin workspace only
 
 Onboarding regenerates spec sections wholesale, which is safe only while
-nothing depends on the spec. Check:
+nothing depends on the spec. The workspace is virgin while project work
+has not started:
 
-- `work/annotations/` is empty (or absent), and
-- `work/reconstructions/arguments/` is empty (or absent)
+- no `work/plan.md` (it is created from the profile's plan template, so it
+  depends on the spec);
+- no `work/synopsis.md`;
+- no files in `work/annotations/` or `work/reconstructions/arguments/`;
+- `work/reconstructions/map.argdown` still holds the `[Stub]:` placeholder.
 
-(list them with `just file-glob work/annotations/ "*"` and `just file-glob work/reconstructions/arguments/ "*"`).
+Check with `just file-glob work 'plan.md'`, `just file-glob work 'synopsis.md'`,
+`just file-glob work/annotations/ "*"`,
+`just file-glob work/reconstructions/arguments/ "*"` and
+`just file-grep work/reconstructions/map.argdown '\[Stub\]:'`.
 
-If either contains files, **refuse**: report that content work exists and
+If any check finds project work, **refuse**: report what exists and that
 spec changes now go through the governance-steward's RFC route.
 
 A pre-existing `work/rfcs/0000-project-charter.md` on a virgin workspace
@@ -84,6 +91,22 @@ The seven parameter sections and their spec headings:
 | exactness | `## Exactness Requirements (Precision)` |
 | accuracy | `## Accuracy Requirements` |
 
+**Round 3 — plan** (one widget): show the milestones of the chosen
+profile's plan template (`method/templates/plan-<profile>.md`) and its
+artifact order. Mark the milestones the Round 2 answers already change
+(e.g. goals without logical reconstructions → the reconstruction and
+formalization milestones drop out). Ask:
+
+- plan? — keep the milestones as marked, or deviate (free text: drop,
+  reorder or add milestones; deferred work; checkpoints)?
+- slicing? — leave it to the project-manager (default), or fix it: one
+  slice at a time, the whole corpus step by step, or a pilot slice first?
+
+Note answers verbatim. They become the charter's "Follow-ups for the
+Plan" (§3 step 6). The plan builds in no interaction with the principal:
+a checkpoint the principal wants is a governance-steward task, not a
+meeting.
+
 ## 3. Compile
 
 Rules that always hold:
@@ -126,7 +149,17 @@ Procedure:
 6. **Charter**: instantiate `work/rfcs/0000-project-charter.md` from
    `method/templates/charter-template.md`: profile, corpus
    note, the approval setting, one Section Decision row per section
-   (answer verbatim), one Compiled Sources entry per source.
+   (answer verbatim), one Compiled Sources entry per source, and the
+   **Follow-ups for the Plan**: what this project changes in the profile's
+   plan template, in the format the charter template gives (milestone
+   changes and tasks, each with its basis). Entries come from:
+   - Round 3 answers (milestone changes, slicing, checkpoints);
+   - Round 2 answers that the plan template doesn't yet reflect:
+     milestones the compiled spec makes pointless, a narrowed or widened
+     scope or scale, a section the principal wants revisited later;
+   - sources to compile later, or deferred extractions (Compiled Sources).
+
+   Write "None." if the template stands as is.
 7. **Boilerplate note**: replace the HTML comment at the top of
    `work/spec.md` ("This boilerplate is a complete, valid
    specification …") with one line: `<!-- Tailored by onboarding; decisions
@@ -147,10 +180,13 @@ the charter's decisions. Ask for approval (one widget).
 Verify:
 
 1. `work/rfcs/0000-project-charter.md` has a Section Decision row for all
-   seven sections and a Compiled Sources entry for every source.
+   seven sections, a Compiled Sources entry for every source, and a
+   "Follow-ups for the Plan" section ("None." or entries, each a milestone
+   change or a task line in plan.md format, with its basis).
 2. `check-spec-consistency` finds no inconsistent or ambiguous rule.
 3. `just spec-validate` passes on the compiled `work/spec.md`.
 
 Then tell the principal onboarding is complete: the project-manager will
-pick up the spec as it finds it, and mirrors the charter's "Follow-ups for
-the Plan" into `work/plan.md` at the start of its next session.
+pick up the spec as it finds it, create `work/plan.md` from the profile's
+plan template, and apply the charter's "Follow-ups for the Plan" at the
+start of its next session.

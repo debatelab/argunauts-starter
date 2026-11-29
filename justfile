@@ -208,7 +208,7 @@ file-glob +args:
 rfc-new +args:
     {{ caa }} rfc new "$@"
 
-# Create plan.md from the template [--force]
+# Create plan.md from the template of the spec's profile [--force]
 plan-init *args:
     {{ caa }} plan init "$@"
 

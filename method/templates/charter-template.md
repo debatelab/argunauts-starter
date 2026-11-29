@@ -61,9 +61,24 @@ and only here — never from agent-facing spec text.
 
 ## Follow-ups for the Plan
 
-Tasks the project-manager shall mirror into `work/plan.md` (checked off
-there, not here):
+<!-- What this interview changes in the plan template of the chosen profile
+(`method/templates/plan-<profile>.md`, created by `plan-init`). The
+project-manager applies these entries at M0 and checks them off in
+`work/plan.md`, not here. Leave the section empty (write "None.") if the
+profile's template stands as is. Two kinds of entries, each with its basis
+(a Section Decision row, a Compiled Sources entry, or a spec clause):
 
-- [ ] After M1 (coarse synopsis exists): stage-two spec checkpoint —
-      revisit `scope` and `scale` against the synopsis with the principal
-      (governance-steward, RFC route); record changes here and in the spec.
+- Milestone changes: drop, reorder, redefine or add a milestone.
+  Example (systematic template): "Drop M4 and M5 (reconstructions,
+  formalization) — spec goals: no logical reconstructions (Section
+  Decision: goals)."
+- Tasks, in plan.md format:
+  `- [ ] <verb phrase> (agent: <role>; milestone: M<n>) — <basis>`
+  Example: "- [ ] Compile S2 once the synopsis exists (agent:
+  governance-steward; milestone: M1) — Compiled Sources S2, deferred."
+
+A slicing preference of the principal goes in as one more entry:
+"Slicing: <one slice at a time | whole corpus step by step | pilot slice
+first> — <basis>". -->
+
+None.

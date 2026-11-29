@@ -109,7 +109,7 @@ The bundle holds the Argdown files, the annotation spans (no corpus files), chec
 | `file-grep` | `PATH PATTERN [--limit N]` | Lines matching a JavaScript regex (/REGEX/i ignores case) in a file or below a directory; PATH comes first; quote the pattern, or the shell expands it (just file-grep work 'claim.*true'); the shell refuses < > ; & and backticks even quoted: write < as \x3C and > as \x3E (just file-grep work '\x3C-\|\+\x3E') | project-manager, onboarding, governance-steward, annotator, mapper, reconstructor, review-lead, research-assistant |
 | `file-glob` | `PATH PATTERN [--limit N]` | Files below a directory matching a glob (*, **, ?, {a,b}; without / it matches the file name at any depth); PATH comes first; quote the pattern, or the shell expands it (just file-glob corpus '*.md') | project-manager, onboarding, governance-steward, annotator, mapper, reconstructor, review-lead, research-assistant |
 | `rfc-new` | `TITLE` | Create the next numbered RFC in rfcs/ | governance-steward |
-| `plan-init` | `[--force]` | Create plan.md from the template | project-manager |
+| `plan-init` | `[--force]` | Create plan.md from the template of the spec's profile | project-manager |
 | `lessons-init` | `[--force]` | Create LESSONS_LEARNED.md from the template | project-manager |
 | `run-log` |  | Write the run logs of new or updated sessions to runs/, and runs/stats.json (opencode runs it on exit) | you only |
 | `showcase-export` |  | Write the showcase bundle of the tagged HEAD to showcase/ and showcase.tar.gz | you only |

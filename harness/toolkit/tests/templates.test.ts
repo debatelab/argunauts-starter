@@ -30,6 +30,21 @@ describe("templates", () => {
     expect(run(templates, "lessons init", root).passed).toBe(true);
     expect(existsSync(join(root, "LESSONS_LEARNED.md"))).toBe(true);
   });
+
+  it("plan init picks the template of the spec's profile", () => {
+    const root = tmp();
+    expect(run(templates, "plan init", root).results[0].message).toContain("plan-systematic.md");
+    for (const profile of ["exegetic", "constructive", "systematic"]) {
+      writeFileSync(join(root, "spec.md"), `---\nprofile: ${profile}\n---\n`);
+      const r = run(templates, "plan init", root, [], true);
+      expect(r.results[0].message).toContain(`plan-${profile}.md`);
+      const plan = readFileSync(join(root, "plan.md"), "utf8");
+      expect(plan).toContain(`profile: ${profile}`);
+      expect(plan).toMatch(/^- \[[ ~]\] \*\*[MR][0-9]/m); // README's open-milestone check
+    }
+    writeFileSync(join(root, "spec.md"), "---\nprofile: other\n---\n");
+    expect(() => run(templates, "plan init", root, [], true)).toThrow(UsageError);
+  });
 });
 
 describe("synopsis lint", () => {

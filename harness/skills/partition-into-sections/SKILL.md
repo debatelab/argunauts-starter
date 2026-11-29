@@ -54,11 +54,18 @@ you write structure only (`annotation.md §1`).
 
 ## House integration
 
-- **Reuse the synopsis vocabulary.** Where a section corresponds to a debate
-  part already named in `work/synopsis.md` (`draft-synopsis`), reuse that label
-  as the section `title` — labels are the alignment currency coined in the
+- **Derive the sections from the synopsis outline** where `work/synopsis.md`
+  exists (`draft-synopsis`): reuse its labels as section `title`s and its
+  entries for the `summary` — labels are the alignment currency coined in the
   synopsis (`invariants.md §1`; reconcile cross-component labels later with
-  `align-annotations`).
+  `align-annotations`). The outline is not a partition, so adapt it:
+  - follow the text's order, even where the outline regroups or reorders;
+  - one annotation file per corpus file, though the outline spans the corpus;
+  - cover the text without gaps: fold passages the outline skips (title,
+    source note, transitions) into the neighbouring section.
+- **Sections only is a complete result.** A task may stop here; marking
+  arguments and claims comes later. The file then passes `annotation-lint`
+  and `annotation-validate` with sections alone.
 - **Cover the texts your assignment names**, as far as `work/spec.md` → scope
   requires annotations to cover them.
 

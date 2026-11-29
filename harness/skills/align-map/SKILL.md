@@ -16,7 +16,9 @@ the annotation side — it never edits across the ownership boundary.
 
 - Each map claim/argument node attaches an `annotation_ids` block at its **first
   occurrence** (`[LINK-XML-AT-FIRST-OCCURRENCE]`), listing the annotation file(s)
-  (`work/annotations/<doc>.yml`) and item IDs it derives from.
+  (`work/annotations/<doc>.yml`) and item IDs it derives from — once the
+  annotation file has an item for it; a map built before the annotations
+  carries none yet.
 - A node's **label** must match the label the annotation carries for the same
   item (`labels` on argument and claim items), and the label *type* must agree
   (argument labels on argument items, claim labels on claim items).
