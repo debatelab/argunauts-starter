@@ -14,7 +14,7 @@ import { CHECKS, STATS, evaluateReport, runAll, statsReport, validateReport } fr
 import { report, UsageError, type Report, type Result } from "../core/diagnostics.ts";
 import { listFiles, loadAnnotation, stem, type Args, type Paths } from "../core/project.ts";
 import { lineOf } from "../core/standoff.ts";
-import { ALL, checkFileRaw, ensureZ3, reconstructionFiles, z3 } from "../reconstruction.ts";
+import { ALL, checkFileRaw, declarationIndex, ensureZ3, reconstructionFiles, z3 } from "../reconstruction.ts";
 import { globalTest } from "../relations.ts";
 import { jsonSchema, Manifest, SCHEMA, ShowcaseYaml, type AnnotationItem, type Annotations, type Verdicts } from "./schema.ts";
 
@@ -65,12 +65,22 @@ const corpusFiles = (p: Paths) => listFiles(p.corpus, ".md").map((f) => relative
 
 const failed = (results: { status: string }[]) => results.some((r) => r.status === "error" || r.status === "warning");
 
+/** RFC 0019 D3: the `relations` verdict from an argument's `formalization.*` results. */
+export function relationsVerdict(results: { checkType: string; status: string }[]): "pass" | "fail" | "unknown" | "skipped" {
+  const mine = results.filter((r) => r.checkType.startsWith("formalization."));
+  if (mine.some((r) => r.status === "error")) return "fail";
+  if (mine.some((r) => r.checkType === "formalization.relation-unchecked" && r.status === "warning")) return "skipped";
+  if (mine.some((r) => r.checkType === "formalization.relation-unknown")) return "unknown";
+  return "pass";
+}
+
 /** §4.5: per-argument and per-edge verdicts, from the raw plugin results. */
 async function verdicts(args: Args): Promise<Verdicts> {
   const files = reconstructionFiles(args);
   const out: Verdicts = { arguments: {}, edges: [], global: { relations: "pass" } };
+  const declarations = await declarationIndex(files);
   for (const file of files) {
-    const raw = await checkFileRaw(file, ["skip-unformalized", ...ALL]);
+    const raw = await checkFileRaw(file, ["skip-unformalized", ...ALL], undefined, declarations);
     const rel = relative(args.paths.root, file);
     for (const title of raw.unformalized) {
       out.arguments[title] = { file: rel, formalized: false, validity: "skipped", relevance: "skipped", relations: "skipped" };
@@ -83,7 +93,7 @@ async function verdicts(args: Args): Promise<Verdicts> {
         formalized: true,
         validity: of((t) => t === "validity" || t === "syntax" || t === "tree"),
         relevance: of((t) => t === "relevance"),
-        relations: of((t) => t.startsWith("formalization.")),
+        relations: relationsVerdict(mine),
       };
     }
   }

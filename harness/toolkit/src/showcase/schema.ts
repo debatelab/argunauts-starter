@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 
-export const SCHEMA = 1;
+export const SCHEMA = 2;
 
 const text = z.string().min(1);
 
@@ -31,7 +31,7 @@ export const Verdicts = z.strictObject({
     formalized: z.boolean(),
     validity: verdict,
     relevance: verdict,
-    relations: verdict,
+    relations: z.enum(["pass", "fail", "unknown", "skipped"]),
   })),
   edges: z.array(z.strictObject({
     from: z.string(),

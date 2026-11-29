@@ -45,6 +45,7 @@ Not checked: relations with an unformalized side (counted as `relation-unchecked
 | `validity`, `relevance` | warning | Skipped: an earlier check failed for this argument | Fix the `tree` or `syntax` result first |
 | `formalization.relation-fails`, message "use `->`" | error | `><` holds only as contrary | Change it to `->` |
 | `formalization.relation-fails`, other | error | A declared logical relation does not hold | Correct a formula, or remove the relation if it does not hold |
+| `formalization.relation-error` | error | Z3 rejected the query: a symbol declared in no argument file (or declared differently in two), or a malformed inline formula | Declare the symbol in this file, or fix the inline formula |
 | `formalization.relation-unknown` | warning | Z3 could not decide | Simplify the formulas (quantifiers, sorts) |
 | `formalization.relation-unchecked` | info | A relation with an unformalized side | None; formalize the target only if you want it checked |
 | `formalization.formula-clash` | error | Two formulas for one title in one file | Drop the inline formula or align it |

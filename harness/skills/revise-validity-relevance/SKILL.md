@@ -60,6 +60,7 @@ the argument as fallacious — do you turn to non-deductive justification.
    |---|---|
    | `relation-fails`, "use `->`" | `><` holds only as contrary: change to `->` |
    | `relation-fails`, other | Correct a formula, or remove the relation if it does not hold |
+   | `relation-error` | Declare the symbol the message names in this file, or fix the inline formula |
    | `relation-unknown` | Simplify the formulas |
    | `relation-unchecked` (info) | None needed: a relation with an unformalized side is not checked |
    | `formula-clash` | One formula per title per file |

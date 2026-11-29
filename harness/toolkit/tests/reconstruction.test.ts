@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkFile, commands } from "../src/reconstruction.ts";
+import { checkFile, commands, declarationIndex } from "../src/reconstruction.ts";
 import { paths } from "../src/core/project.ts";
 
 const fixture = (name: string) => `harness/toolkit/tests/fixtures/logic/${name}.argdown`;
@@ -90,6 +90,35 @@ describe("relation check", () => {
     const rs = await rel("relations_formula_clash");
     expect(rs.map((r) => [r.id, r.severity])).toEqual([["formalization.formula-clash", "error"]]);
     expect(rs[0].message).toContain("[Q]");
+  });
+
+  describe("declarations from other argument files (RFC 0019)", () => {
+    const steps = ["skip-unformalized", ...RELATIONS];
+    const attack = fixture("relations_cross_attack");
+    const home = fixture("relations_cross_home");
+
+    it("without them, an undeclared symbol is a relation-error", async () => {
+      const rs = await checkFile(attack, steps);
+      expect(rs.map((r) => [r.id, r.severity])).toEqual([["formalization.relation-error", "error"]]);
+      expect(rs[0].message).toContain("[NotChoose] -> [Should]: Z3 rejected the query");
+      expect(rs[0].message).toContain("unknown constant");
+    });
+
+    it("indexes each symbol once and leaves out conflicting declarations", async () => {
+      const index = await declarationIndex([home, attack, fixture("relations_cross_conflict")]);
+      expect(index.geo).toBe("(declare-const geo Option)");
+      expect(index.forced).toBe("(declare-fun forced (Option Option) Bool)");
+      expect(index.cat).toBeUndefined();
+    });
+
+    it("with them, the relation is decided", async () => {
+      expect(await checkFile(attack, steps, undefined, await declarationIndex([home, attack]))).toEqual([]);
+    });
+
+    it("a symbol declared inconsistently stays undeclared", async () => {
+      const index = await declarationIndex([home, attack, fixture("relations_cross_conflict")]);
+      expect((await checkFile(attack, steps, undefined, index)).map((r) => r.id)).toEqual(["formalization.relation-error"]);
+    });
   });
 
   it("yields nothing for unformalized arguments and the map file", async () => {

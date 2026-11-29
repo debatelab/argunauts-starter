@@ -18,15 +18,15 @@ describe("Z3Service.checkSat", () => {
     expect(await z3.checkSat(decls, ["a", "(not a)"])).toEqual({ status: "unsat" });
   });
 
-  it("reports a syntax error as unknown with error", async () => {
+  it("reports a syntax error as error", async () => {
     const r = await z3.checkSat(decls, ["(and a"]);
-    expect(r.status).toBe("unknown");
+    expect(r.status).toBe("error");
     expect(r.error).toBeTruthy();
   });
 
-  it("reports an undeclared symbol as unknown with error", async () => {
+  it("reports an undeclared symbol as error", async () => {
     const r = await z3.checkSat(decls, ["(and a zzz)"]);
-    expect(r.status).toBe("unknown");
+    expect(r.status).toBe("error");
     expect(r.error).toBeTruthy();
   });
 });

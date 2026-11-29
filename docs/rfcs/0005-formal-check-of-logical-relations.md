@@ -144,7 +144,8 @@ argument files:
   has a formula in the file needs none; a second, different formula is
   `formalization.formula-clash`.
 - Declarations follow the existing rule: once per argument file, at first
-  occurrence.
+  occurrence. Amended by RFC 0019: the relation check adds the other argument
+  files' declarations for symbols this file doesn't declare.
 
 ### 5.3 Formal check
 
@@ -162,6 +163,7 @@ argument file:
 | unsat | – | pass |
 | sat | `formalization.relation-fails` | `error` |
 | unknown / timeout | `formalization.relation-unknown` | `warning` |
+| Z3 error, e.g. undeclared symbol (RFC 0019) | `formalization.relation-error` | `error` |
 | a side without formula, argument formalized | `formalization.relation-unchecked`, one per file, with the count | `info` |
 | two different formulas for one title in the file | `formalization.formula-clash` | `error` |
 

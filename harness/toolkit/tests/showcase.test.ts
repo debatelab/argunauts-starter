@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { UsageError } from "../src/core/diagnostics.ts";
 import { paths } from "../src/core/project.ts";
-import { exportShowcase, OUT, TARBALL } from "../src/showcase/export.ts";
+import { exportShowcase, OUT, relationsVerdict, TARBALL } from "../src/showcase/export.ts";
 import { Annotations, Manifest, Verdicts } from "../src/showcase/schema.ts";
 
 const TEMPLATE = process.cwd();
@@ -73,6 +73,18 @@ beforeAll(() => {
 afterAll(() => {
   process.chdir(TEMPLATE);
   rmSync(repo, { recursive: true, force: true });
+});
+
+describe("relations verdict (RFC 0019 D3)", () => {
+  const r = (checkType: string, status: string) => ({ checkType, status });
+  it("follows errors, then skipped, then unknown", () => {
+    expect(relationsVerdict([])).toBe("pass");
+    expect(relationsVerdict([r("formalization.gloss-missing", "warning"), r("formalization.relation-unchecked", "info")])).toBe("pass");
+    expect(relationsVerdict([r("formalization.relation-unknown", "warning")])).toBe("unknown");
+    expect(relationsVerdict([r("formalization.relation-unchecked", "warning"), r("formalization.relation-unknown", "warning")])).toBe("skipped");
+    expect(relationsVerdict([r("formalization.relation-error", "error"), r("formalization.relation-unchecked", "warning")])).toBe("fail");
+    expect(relationsVerdict([r("validity", "error")])).toBe("pass");
+  });
 });
 
 describe("showcase export", () => {
