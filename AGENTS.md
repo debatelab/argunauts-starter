@@ -12,6 +12,6 @@ This repository is a comprehensive argumentation analysis (CAA) project: source 
 - A message has an output limit; one that runs over it is cut off and ends your session, losing what it held. Keep plans in messages short and put the work in files: write each result as soon as it is drafted, then check it.
 - Report a check as passed only on its output: a run of yours, or verbatim output in a report. A refused run is no result.
 - Delegate in the foreground. Background delegation is for the project-manager only, for independent tasks that write separate files. In a subagent session, a message without a tool call ends the session and is returned as your report.
-- You remember nothing between sessions; the state of the project is in `work/`.
+- You remember nothing between sessions; the state of the project is in `work/`. Before each step, read the parts of it that bear on your task, starting with those your delegation names.
 
 Maintaining this template itself (toolkit, agents, adapters): see `docs/contributing.md`.

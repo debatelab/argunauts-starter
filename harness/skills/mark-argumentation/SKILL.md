@@ -56,19 +56,22 @@ Canonical: `method/schemas/annotation.cue`; rules: `annotation.md §4`.
 
 ## How to mark
 
-1. **Work section by section.** Within each section, identify the reasoning
+1. **Orient.** Read the parts of `work/synopsis.md` and the map that cover
+   your sections (`invariants.md §3`). The units they name are your working
+   hypothesis for what to mark.
+2. **Work section by section.** Within each section, identify the reasoning
    episodes and the propositional statements.
-2. **Add an item per unit**, in text order: `kind`, `id`, `regex`. Cut the span
+3. **Add an item per unit**, in text order: `kind`, `id`, `regex`. Cut the span
    at a full sentence or clean clause; keep headings, editorial notes and
    layout residue (page numbers, running heads) outside
    (`annotation.md §6.2`).
-3. **Differentiate by boundary.** To split one unit into two, or to mark a finer
+4. **Differentiate by boundary.** To split one unit into two, or to mark a finer
    sub-claim, adjust the spans and add items. Where a distinction cannot be
    shown by spans alone, flag it for the map/synopsis rather than forcing it
    here.
-4. **Annotate similar phenomena similarly** across the corpus — the same kind of
+5. **Annotate similar phenomena similarly** across the corpus — the same kind of
    passage gets the same item kind (`annotation.md §6.4`).
-5. **Check after each section.** Run `just annotation-render` and fix every
+6. **Check after each section.** Run `just annotation-render` and fix every
    error, then `just annotation-validate`. Check the printed spans (first and
    last words, length) against the intended boundaries: an unescaped
    metacharacter or a too-greedy pattern can match at the wrong place. Load the

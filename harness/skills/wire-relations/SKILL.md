@@ -31,7 +31,8 @@ Build the hierarchy by asking, of each unit, the questions that determine its
 place:
 
 1. **What exactly is it a reason *for* or *against*?** Point its `supports` /
-   `attacks` at that specific target — a thesis-claim, or another argument/claim.
+   `attacks` at that specific target — a thesis-claim, or another argument/claim,
+   starting from the debate structure in `work/synopsis.md`.
 2. **Direct or indirect?** An objection often does *not* target the central
    thesis directly but a **premise or assumption of another argument**. Wire it to
    that argument, not the thesis (in ch.1, `<Con2>` attacks `<Pro2>` because it
@@ -57,9 +58,14 @@ reasons by checking what each supports or attacks (Maxim 4).
   settled later, on the map and in the reconstructions (`reconcile-relations`,
   `check-dialectical-function`). Wire the best current reading and flag the
   uncertain edges.
-- **At the map's granularity.** Every relation you wire recurs as a map edge
-  (`work/spec.md` → Alignment). Where the map gathers several units into one
-  node (`work/spec.md` → scale), don't wire relations among those units.
+- **Against the synopsis and map.** Every relation you wire recurs as a map
+  edge (`work/spec.md` → Alignment). Where a map exists, check each target
+  against its edges: `just map-inspect '<label>'` for units with labels, or
+  search the unit's ID in `work/reconstructions/map.argdown`. Where the map
+  gathers several units into one node (`work/spec.md` → scale), don't wire
+  relations among them. Where the text indicates a different relation than
+  the map, follow `work/spec.md` → Accuracy and flag the edge
+  (`invariants.md §3`).
 - **Validate.** Load the `validate-annotations` skill and run
   `just annotation-render`, then `just annotation-validate` — the schema checks
   that every `supports`/`attacks` ID names an argument or claim.
