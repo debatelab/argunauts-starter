@@ -12,7 +12,7 @@
 </div>
 
 > [!WARNING]
-> Early development.
+> ARCHIVED! Prohect has moved to [https://github.com/debatelab/argunauts-starter](debatelab/argunauts-starter)
 
 A team of AI agents that analyses the argumentation in your texts. You put source texts in `corpus/`; the agents produce, in `work/`:
 
