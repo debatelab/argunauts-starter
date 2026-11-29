@@ -1,6 +1,6 @@
 ---
 title: "RFC 0018: Profile plan templates"
-status: draft
+status: implemented
 owner: principal (template maintainer)
 ---
 
@@ -8,7 +8,7 @@ owner: principal (template maintainer)
 
 ## Status
 
-**Draft (2026-11-29).** Plan templates under interactive review: exegetic, then systematic, then constructive.
+**Implemented (2026-11-29).** The three plan templates were reviewed and approved one by one: exegetic, then systematic, then constructive.
 
 ## Problem
 
@@ -36,6 +36,14 @@ owner: principal (template maintainer)
 - **Milestones are worded by coverage, not by slice.** They then read correctly under every slicing strategy, and tasks name the concrete slices.
 
 ### D2. One plan template per profile
+
+| Profile | Artifact order |
+|---|---|
+| exegetic | synopsis → sections → annotations → map → reconstructions → formalization |
+| systematic | synopsis → sections → map → annotations → reconstructions → formalization |
+| constructive | synopsis → sections → map → reconstructions → formalization → annotations |
+
+Each template turns its order into milestones M2–M5 for the first coverage target. M0, M1 and M6–M8 are shared. Reconstruction tasks begin with a pilot of 1–3 key arguments, then batches.
 
 `method/templates/plan-<profile>.md` for systematic, exegetic and constructive. `plan-init` copies the one named by `profile` in the spec front matter, defaulting to systematic. Each template has an "Order and slicing" section (D1).
 
@@ -82,3 +90,4 @@ The validators read only `formalize` and `screening` from the spec. Annotation f
 | Date | Change |
 |---|---|
 | 2026-11-29 | Draft |
+| 2026-11-29 | Implemented: templates `method/templates/plan-{exegetic,systematic,constructive}.md` (old `plan.md` removed); `plan init` reads `profile` (`loadSpec`); charter "Follow-ups for the Plan" with format and examples; `onboard-project` Round 3 (plan, slicing), charter step and close-out check; project-manager applies follow-ups and records slicing; annotator may get sections-only tasks; `partition-into-sections` derives sections from the synopsis; `argdown-core.md` and `align-map`: no `annotation_ids` before annotation items exist; overview §4 |

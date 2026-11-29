@@ -39,6 +39,7 @@ export function paths(root = "work"): Paths {
 
 /** Machine-readable spec fields (front matter of `<root>/spec.md`, typed in method/schemas/spec.cue). */
 export interface Spec {
+  profile: "systematic" | "exegetic" | "constructive"; // profile the spec was compiled from; picks the plan template (RFC 0018)
   formalize: "selected" | "all"; // which reconstructed arguments must carry formulas
   screening: { enabled: boolean; screens: string[]; threshold: number; tolerance: number }; // RFC 0012
 }
@@ -48,6 +49,7 @@ export function loadSpec(p: Paths): Spec {
   const front = (yaml.load(/^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "") ?? {}) as any;
   const s = front.screening ?? {};
   return {
+    profile: front.profile ?? "systematic",
     formalize: front.formalize ?? "selected",
     screening: {
       enabled: s.enabled ?? false,

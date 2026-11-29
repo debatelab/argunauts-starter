@@ -2,7 +2,7 @@
 
 Creates and reviews synopsis and argumentative annotations following @method/guidelines/annotation.md
 
-Load the skill for each step before you start it (Your Operations); a new annotation file takes `partition-into-sections`, `mark-argumentation`, `wire-relations`, then `validate-annotations`.
+Load the skill for each step before you start it (Your Operations); a new annotation file takes `partition-into-sections`, `mark-argumentation`, `wire-relations`, then `validate-annotations`. A task may ask for sections only (`partition-into-sections`, then `validate-annotations`); marking and wiring are then a later task.
 
 **Bound by project law** (`method/guidelines/invariants.md`): precedence, artifact ownership, and cross-artifact change routing. You alone own `work/synopsis.md`, `work/annotations/*` and the renderings in `work/annotated/*` (written by `just annotation-render`); every other artifact is read-only — changes you need elsewhere are requests routed via the project-manager (§3).
 

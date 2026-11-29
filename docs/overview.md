@@ -195,7 +195,12 @@ agentflow-beta TB
 
 ### 4. Milestones
 
-The milestones of the shipped plan template ([method/templates/plan.md](../method/templates/plan.md)). The project-manager may reword, split, merge or add milestones; a project may start from its own plan ([§8](#8-spec-and-plan)).
+`plan-init` copies the plan template of the spec's `profile` ([method/templates/plan-systematic.md](../method/templates/plan-systematic.md), [plan-exegetic.md](../method/templates/plan-exegetic.md), [plan-constructive.md](../method/templates/plan-constructive.md); RFC 0018). The project-manager may reword, split, merge or add milestones but keeps the profile's artifact order; a project may start from its own plan ([§8](#8-spec-and-plan)).
+
+A plan has two dimensions:
+
+- **Artifact order**, fixed by the profile; changed only by RFC (the charter's "Follow-ups for the Plan" included).
+- **Slicing**, the project-manager's choice unless the charter sets it: the whole order on one slice at a time, each artifact on the whole corpus before the next, or a pilot slice first. Each milestone names the part of the corpus it covers; errors outside that part don't block it.
 
 ```mermaid
 ---
@@ -206,41 +211,41 @@ config:
 stateDiagram-v2
   direction TB
   state "M0 Initialized" as M0
-  state "M1 Corpus surveyed" as M1
-  state "M2 First aligned slice" as M2
-  state "M3 First end-to-end slice" as M3
-  state "M4 Key arguments formalized" as M4
-  state "M5 Whole corpus covered" as M5
-  state "M6 Baseline quality" as M6
-  state "M7 Spec fully met" as M7
+  state "M1 Synopsis and sections" as M1
+  state "M2–M5 Profile order, first coverage target" as M25
+  state "M6 Whole corpus covered" as M6
+  state "M7 Baseline quality" as M7
+  state "M8 Spec fully met" as M8
   state "R Restructuring" as R
   [*] --> M0
   M0 --> M1
-  M1 --> M2
-  M2 --> M3
-  M3 --> M4
-  M4 --> M5
-  M5 --> M6
+  M1 --> M25
+  M25 --> M6
   M6 --> M7
-  M7 --> [*]
-  M6 --> R : major finding accepted
+  M7 --> M8
+  M8 --> [*]
   M7 --> R : major finding accepted
-  R --> M6 : all-validate green, finding resolved
+  M8 --> R : major finding accepted
+  R --> M7 : all-validate green, finding resolved
 ```
 
 | Milestone | Reached when |
 |---|---|
-| M0 | `corpus-lint` green; working files in place |
-| M1 | Coarse synopsis |
-| M2 | Annotations and map for a first slice; `annotation-*`, `map-*`, `alignment-validate` green |
-| M3 | 1–3 reconstructions, not formalized; plus `reconstruction-lint`, `reconstruction-validate` |
-| M4 | Formalizations as the spec requires; plus `formalization-lint`, `formalization-validate` |
-| M5 | `all-validate` green for the whole corpus |
-| M6 | As M5, and the review report answers every judgment question at baseline quality |
-| M7 | As M6, against the full spec |
+| M0 | `corpus-lint` green; working files in place; charter follow-ups applied; slicing chosen |
+| M1 | Coarse synopsis and a sections-only annotation file per corpus file; `synopsis-lint`, `annotation-lint`, `annotation-validate` green |
+| M2–M5 | One milestone per artifact of the first coverage target, in the profile's order (below), each with its validators |
+| M6 | `all-validate` green for the whole corpus |
+| M7 | As M6, and the review report answers every judgment question at baseline quality |
+| M8 | As M7, against the full spec |
 | R&lt;n&gt; | Opened by an accepted major review finding; closes when `all-validate` is green and the review-lead confirms the finding resolved |
 
-Reaching M3 or M4 may reopen synopsis, annotations or map: that is new tasks, not a milestone going back.
+| Profile | M2 | M3 | M4 | M5 |
+|---|---|---|---|---|
+| exegetic | annotations | map, aligned | reconstructions | formalization |
+| systematic | map (no `annotation_ids`) | annotations, aligned | reconstructions | formalization |
+| constructive | map (no `annotation_ids`) | reconstructions, edges grounded | formalization | annotations, aligned |
+
+Later milestones may reopen earlier artifacts: that is new tasks, not a milestone going back.
 
 ## The method
 
@@ -451,7 +456,7 @@ flowchart LR
     hand --> spec
   end
   subgraph how ["How: work/plan.md"]
-    template@{ shape: doc, label: "method/templates/plan.md" }
+    template@{ shape: doc, label: "method/templates/plan-<profile>.md" }
     own(["your own plan"])
     plan@{ shape: doc, label: "work/plan.md" }
     template -->|plan-init| plan
@@ -470,7 +475,7 @@ flowchart LR
 | File | Sets | Set by | During the run |
 |---|---|---|---|
 | `work/spec.md` | Goals, attribute targets, rationality standard; front matter `profile`, `formalize`, `approve_breaking_changes`, `screening` | shipped (systematic), onboarding, or you | governance-steward, through RFCs ([§9](#9-changing-the-spec)) |
-| `work/plan.md` | Milestones, tasks, order, first slice | template via `plan-init`, your own plan, charter follow-ups | project-manager, freely; milestones must track the spec |
+| `work/plan.md` | Milestones, tasks, slicing | the profile's template via `plan-init`, your own plan, charter follow-ups | project-manager, freely; milestones must track the spec |
 | `work/constraints/*.cue` | Project-specific checks on map and annotations | governance-steward | governance-steward |
 | `models.yaml` (or `models.local.yaml`) | Providers, models, model per role | you | — ([environment.md](environment.md#models)) |
 
