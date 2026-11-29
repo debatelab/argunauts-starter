@@ -81,6 +81,10 @@ These come from runs on copies of `method/examples/censorship`, 2026-11-29.
 
 The validators read only `formalize` and `screening` from the spec. Annotation files are always required.
 
+### D6. Onboarding precedes all project work
+
+Since sections-only annotation files and the plan (now profile-dependent) appear early, onboarding's guard covers all project work. It refuses once `work/plan.md`, `work/synopsis.md`, annotation files or argument files exist, or once the map no longer holds its `[Stub]:` placeholder.
+
 ## Out of scope
 
 - A spec without annotations. That would need a spec field read by `annotation lint`.

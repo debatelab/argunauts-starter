@@ -1,6 +1,6 @@
 ---
 name: onboard-project
-description: Tailor the boilerplate work/spec.md to the principal's needs — onboarding role only. Interview the principal directly, compile their choices directly into work/spec.md and the project charter, get approval. Optional; the shipped spec is a complete systematic-profile spec and the project runs without onboarding. Only admissible on a virgin workspace (no annotations or reconstructed arguments yet).
+description: Tailor the boilerplate work/spec.md to the principal's needs — onboarding role only. Interview the principal directly, compile their choices directly into work/spec.md and the project charter, get approval. Optional; the shipped spec is a complete systematic-profile spec and the project runs without onboarding. Only admissible on a virgin workspace (no plan, synopsis, annotations, map or reconstructed arguments yet).
 ---
 
 # Onboard Project (Onboarding Role)
@@ -25,14 +25,21 @@ unlocking.
 ## 0. Guard: virgin workspace only
 
 Onboarding regenerates spec sections wholesale, which is safe only while
-nothing depends on the spec. Check:
+nothing depends on the spec. The workspace is virgin while project work
+has not started:
 
-- `work/annotations/` is empty (or absent), and
-- `work/reconstructions/arguments/` is empty (or absent)
+- no `work/plan.md` (it is created from the profile's plan template, so it
+  depends on the spec);
+- no `work/synopsis.md`;
+- no files in `work/annotations/` or `work/reconstructions/arguments/`;
+- `work/reconstructions/map.argdown` still holds the `[Stub]:` placeholder.
 
-(list them with `just file-glob work/annotations/ "*"` and `just file-glob work/reconstructions/arguments/ "*"`).
+Check with `just file-glob work 'plan.md'`, `just file-glob work 'synopsis.md'`,
+`just file-glob work/annotations/ "*"`,
+`just file-glob work/reconstructions/arguments/ "*"` and
+`just file-grep work/reconstructions/map.argdown '\[Stub\]:'`.
 
-If either contains files, **refuse**: report that content work exists and
+If any check finds project work, **refuse**: report what exists and that
 spec changes now go through the governance-steward's RFC route.
 
 A pre-existing `work/rfcs/0000-project-charter.md` on a virgin workspace
