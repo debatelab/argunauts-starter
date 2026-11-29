@@ -90,7 +90,7 @@ Devbox enables it on the first `devbox shell` (`git config core.hooksPath .githo
 
 | Bump | When |
 |---|---|
-| `0.y.0` | An existing project breaks: a recipe renamed or removed, `work/` layout, schemas or spec front matter changed incompatibly, a new check that fails existing artifacts |
+| `0.y.0` | An existing project breaks: a recipe renamed or removed, `work/` layout, schemas or spec front matter changed incompatibly, a new check that fails existing artifacts. Or the shipped workflow changes substantially: milestone structure, artifact order, the roles' division of work |
 | `0.y.z` | Everything else: fixes, new recipes, skills or checks that only warn, prompt and docs changes, dependency bumps |
 
 To release: bump `VERSION` on `main`, tag `v<version>` and create a GitHub Release with short notes.
