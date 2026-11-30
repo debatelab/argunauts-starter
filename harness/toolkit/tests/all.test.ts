@@ -8,7 +8,7 @@ afterAll(() => rmSync(join("method/examples/censorship", "tmp"), { recursive: tr
 import { commands as alignment, grounding } from "../src/alignment.ts";
 import { attributes, CHECKS, commands as all } from "../src/all.ts";
 import { apiKeys, commands as env } from "../src/env.ts";
-import { commands as map, LEGEND } from "../src/map.ts";
+import { claims, commands as map, LEGEND, SECTIONS_LEGEND } from "../src/map.ts";
 import { commands as reconstruction } from "../src/reconstruction.ts";
 import { commands as spec } from "../src/spec.ts";
 import { cue } from "../src/core/cue.ts";
@@ -274,6 +274,53 @@ describe("map inspect and stats: components", () => {
     const { text } = await inspect(["Lone claim"], {}, project(MIXED));
     expect(text.split("\n\n").slice(1)).toEqual(["/* Neighbourhood of [Lone claim], depth 1: isolated: no relations in the map */", "[Lone claim]: Alone too."]);
     await expect(inspect(["Freedom of Speech"])).rejects.toThrow(/similar: .*<Argument from Freedom of Speech>/);
+  });
+  /** A project with nested sections in map.argdown and a reconstruction included after it (#16). */
+  const sectioned = () => {
+    const root = mkdtempSync(join(tmpdir(), "caa-"));
+    mkdirSync(join(root, "reconstructions/arguments"), { recursive: true });
+    writeFileSync(join(root, "reconstructions/map.argdown"),
+      "# A\n\n<a1>: x.\n  +> [c]: c.\n\n## A1\n\n<a2>: y.\n  -> [c]\n\n# B {isClosed: true}\n\n<b1>: z.\n  +> [d]: d.\n  -> <a1>\n");
+    writeFileSync(join(root, "reconstructions/arguments/a2.argdown"), "<a2>\n\n(1) q\n----\n(2) [r]: r.\n  -> [c]\n");
+    writeFileSync(join(root, "reconstructions/main.argdown"), "@include(map.argdown)\n@include(arguments/a2.argdown)\n");
+    return root;
+  };
+  it("--sections: nodes by section, named by path in comments, relations into other sections marked", async () => {
+    const blocks = (await inspect([], { sections: "true" }, sectioned())).text.split("\n\n");
+    expect(blocks.slice(0, 2)).toEqual([LEGEND, SECTIONS_LEGEND]);
+    expect(blocks.slice(2).map((b: string) => (b.startsWith("/*") ? b : b.split(/:|\n/)[0]))).toEqual([
+      "/* Outside all sections */", "[r]", "/* Section: A */", "[c]", "<a1>", "/* Section: A > A1 */", "<a2>",
+      "/* Section: B {isClosed: true} */", "[d]", "<b1>"]);
+    expect(blocks.some((b: string) => /^#/m.test(b))).toBe(false);
+    expect(blocks).toContain("[r]: r.\n  -> [c] /* in A */\n  <+ <a2> /* in A > A1 */");
+    expect(blocks).toContain("<a1>: x.\n  +> [c]\n  <- <b1> /* in B */");
+    expect(blocks).toContain("<a2>: y.\n  +> [r] /* in no section */");
+  });
+  it("--sections: every node under its own section's header; the outline parses back to the same edges", async () => {
+    const root = sectioned();
+    const { text } = await inspect([], { sections: "true" }, root);
+    const before = await loadArgdown(join(root, "reconstructions/main.argdown"), ["build-map"]);
+    const path = (s: any): string | null => (s ? (s.parent ? `${path(s.parent)} > ${s.title}` : s.title) : null);
+    const want = Object.fromEntries([...Object.values<any>(before.arguments), ...claims(before).map(([, s]) => s)]
+      .map((n) => [n.title, path(n.section)]));
+    const shown: Record<string, string | null> = {};
+    let current: string | null = null;
+    for (const b of text.split("\n\n")) {
+      const header = /^\/\* Section: (.*?)(?: \{.*\})? \*\/$/.exec(b);
+      if (header) current = header[1];
+      else if (!b.startsWith("/*")) shown[/^[[<](.*?)[\]>]/.exec(b)![1]] = current;
+    }
+    expect(shown).toEqual(want);
+    const after = await loadArgdown(join(project(text), "reconstructions/main.argdown"), ["build-map"]);
+    expect(after.sections ?? []).toEqual([]);
+    expect(edgeSet(after)).toEqual(edgeSet(before));
+  });
+  it("--sections: a map without sections; no TITLE or --depth", async () => {
+    const blocks = (await inspect([], { sections: "true" })).text.split("\n\n");
+    expect(blocks[2]).toBe("/* Outside all sections: the map has none */");
+    expect(blocks.length).toBe(3 + 8);
+    await expect(inspect(["Censorship"], { sections: "true" })).rejects.toThrow(/takes no TITLE or --depth/);
+    await expect(inspect([], { sections: "true", depth: "2" })).rejects.toThrow(/takes no TITLE or --depth/);
   });
   it("counts components and isolated nodes", async () => {
     expect((await run(map, "map stats")).stats).toMatchObject({ components: 1, isolated: 0 });

@@ -7,6 +7,8 @@ import * as modules from "./modules.ts";
 const commands: Record<string, Command> = Object.assign({}, ...Object.values(modules).map((m) => m.commands));
 // Command-specific string options (e.g. `search method --limit N`); each command accepts only its own.
 const commandOptions = [...new Set(Object.values(commands).flatMap((c) => c.options ?? []))];
+// Command-specific boolean flags (e.g. `map inspect --sections`), likewise.
+const commandFlags = [...new Set(Object.values(commands).flatMap((c) => c.flags ?? []))];
 
 function usage(): string {
   const width = Math.max(...Object.values(commands).map((c) => c.usage.length));
@@ -32,6 +34,7 @@ async function main(argv: string[]): Promise<number> {
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       ...Object.fromEntries(commandOptions.map((o) => [o, { type: "string" as const }])),
+      ...Object.fromEntries(commandFlags.map((o) => [o, { type: "boolean" as const }])),
     },
   });
   if (values.help || positionals.length < 2) {
@@ -48,6 +51,11 @@ async function main(argv: string[]): Promise<number> {
     if (v === undefined) continue;
     if (!command.options?.includes(o)) throw new UsageError(`--${o} is not an option of ${command.usage.split(" ").slice(0, 2).join(" ")}`);
     options[o] = v as string;
+  }
+  for (const f of commandFlags) {
+    if (!(values as Record<string, unknown>)[f]) continue;
+    if (!command.flags?.includes(f)) throw new UsageError(`--${f} is not an option of ${command.usage.split(" ").slice(0, 2).join(" ")}`);
+    options[f] = "true";
   }
   const report = await command.run({ paths: paths(values.root), positionals: positionals.slice(2), force: values.force, options });
   console.log(values.json ? JSON.stringify(report, null, 2) : formatText(report));

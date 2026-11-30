@@ -176,7 +176,7 @@ export interface Args {
   paths: Paths;
   positionals: string[]; // after "<artifact> <function>"
   force: boolean;
-  options?: Record<string, string | undefined>; // the command's own options (Command.options), as given
+  options?: Record<string, string | undefined>; // the command's own options and flags (Command.options, Command.flags) as given; a flag set is "true"
 }
 
 export interface Command {
@@ -184,5 +184,6 @@ export interface Command {
   help: string;
   writes?: boolean; // creates files under the root: refused with an explicit --root other than work
   options?: string[]; // names of its own string options, e.g. ["limit"] for `--limit N`
+  flags?: string[]; // names of its own boolean options, e.g. ["sections"] for `--sections`
   run(args: Args): Report | Promise<Report>;
 }

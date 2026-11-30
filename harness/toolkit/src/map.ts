@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { argdown } from "@argdown/node";
-import { IArgument, IEquivalenceClass } from "@argdown/core";
+import { IArgument, IEquivalenceClass, type ISection } from "@argdown/core";
 import { installImageExport } from "@argdown/image-export";
 import { report, UsageError, type Result } from "./core/diagnostics.ts";
 import { cueVet } from "./core/cue.ts";
@@ -53,9 +53,9 @@ export function textStats(files: string[]): { files: number; lines: number; word
   return { files: files.length, lines, words, commentLines };
 }
 
-interface Node { key: string; title: string; argument: boolean; ref: string; text?: string }
+interface Node { key: string; title: string; argument: boolean; ref: string; text?: string; section: ISection | null }
 interface Edge { type: string; from: string; to: string }
-interface Graph { components: string[][]; isolated: string[]; nodes: Map<string, Node>; edges: Edge[] }
+interface Graph { components: string[][]; isolated: string[]; nodes: Map<string, Node>; edges: Edge[]; sections: ISection[] }
 
 // Argdown relation symbols, seen from the source (out) and from the target (in).
 const OUT: Record<string, string> = { support: "+>", entails: "+>", attack: "->", contrary: "->", undercut: "_>", contradictory: "><" };
@@ -79,7 +79,7 @@ async function graph(entrypoint: string): Promise<Graph> {
     if (nodes.has(key)) return key;
     const el = argument ? m.arguments[n.title] : m.statements[n.title];
     const text = (argument ? IArgument : IEquivalenceClass).getCanonicalMemberText(el)?.trim();
-    nodes.set(key, { key, title: n.title, argument, ref: argument ? `<${n.title}>` : `[${n.title}]`, text: text || undefined });
+    nodes.set(key, { key, title: n.title, argument, ref: argument ? `<${n.title}>` : `[${n.title}]`, text: text || undefined, section: el?.section ?? null });
     return key;
   };
   const flat = (ns: any[]): any[] => ns.flatMap((n) => [n, ...flat(n.children ?? [])]);
@@ -121,7 +121,7 @@ async function graph(entrypoint: string): Promise<Graph> {
     components.push(found.map((k, i) => [k, i] as const).sort((a, b) => rank.get(a[0])! - rank.get(b[0])! || a[1] - b[1]).map(([k]) => k));
   }
   components.sort((a, b) => b.length - a.length);
-  return { components, isolated, nodes, edges };
+  return { components, isolated, nodes, edges, sections: m.sections ?? [] };
 }
 
 /** Head of `map inspect`: the edges are Argdown's built map, not the relations as written in map.argdown. */
@@ -129,13 +129,13 @@ export const LEGEND = "/* Edges as Argdown builds the map, including those deriv
   + "between arguments may appear on an argument's conclusion or premise claim when that claim is a map node. "
   + "For the relations as written, read map.argdown. */";
 
-/** One node's block: its ref and text, then its outgoing and incoming relations, ordered by `pos`; a relation to a node not `inside` is marked. */
-function block({ nodes, edges }: Graph, k: string, pos: Map<string, number>, inside?: Set<string>): string {
+/** One node's block: its ref and text, then its outgoing and incoming relations, ordered by `pos`; `mark` gives each relation's other node a note. */
+function block({ nodes, edges }: Graph, k: string, pos: Map<string, number>, mark: (other: string) => string = () => ""): string {
   const byPos = (a: [string, string], b: [string, string]) => pos.get(a[1])! - pos.get(b[1])!;
   const n = nodes.get(k)!;
   const out = edges.filter((e) => e.from === k).map((e) => [OUT[e.type] ?? e.type, e.to] as [string, string]).sort(byPos);
   const inc = edges.filter((e) => e.to === k).map((e) => [IN[e.type] ?? e.type, e.from] as [string, string]).sort(byPos);
-  const line = ([sym, o]: [string, string]) => `  ${sym} ${nodes.get(o)!.ref}${inside && !inside.has(o) ? " /* outside */" : ""}`;
+  const line = ([sym, o]: [string, string]) => `  ${sym} ${nodes.get(o)!.ref}${mark(o)}`;
   return [n.text ? `${n.ref}: ${n.text}` : n.ref, ...[...out, ...inc].map(line)].join("\n");
 }
 
@@ -147,6 +147,45 @@ function outline(g: Graph): string {
   const sections = g.components.map((c, i) => [`/* Component ${i + 1} */`, ...c.map((k) => block(g, k, pos))]);
   if (g.isolated.length) sections.push(["/* Isolated */", ...g.isolated.map((k) => block(g, k, pos))]);
   return [LEGEND, ...sections.map((s) => s.join("\n\n"))].join("\n\n");
+}
+
+/** Head of `map inspect --sections`. */
+export const SECTIONS_LEGEND = "/* Nodes by the section of the map they belong to, each section named by its path of headings in map.argdown "
+  + "(\"A > A1\": subsection A1 of A); within a section, in the order of the component outline. "
+  + "A relation to a node in another section is marked with that node's section. */";
+
+/** Path of a section's titles, outermost first: "A > A1". */
+const sectionPath = (s: ISection): string => (s.parent ? `${sectionPath(s.parent)} > ` : "") + s.title;
+
+/**
+ * A section's header: a comment with its path and the data that changes how it
+ * is drawn. Not an Argdown heading, so the view is not mistaken for map.argdown.
+ */
+function sectionHeader(s: ISection): string {
+  const data = [s.isGroup === false && "isGroup: false", s.isClosed && "isClosed: true"].filter(Boolean);
+  return `/* Section: ${sectionPath(s)}${data.length ? ` {${data.join(", ")}}` : ""} */`;
+}
+
+/**
+ * The graph as Argdown by section: nodes outside all sections first, then each
+ * section's header and its nodes, subsections after. Relations to a node in
+ * another section are marked.
+ */
+function sectionOutline(g: Graph): string {
+  const pos = position(g);
+  const keys = [...g.nodes.keys()].sort((a, b) => pos.get(a)! - pos.get(b)!);
+  const of = (k: string) => g.nodes.get(k)!.section;
+  const mark = (k: string) => (o: string) => {
+    const s = of(o);
+    return s === of(k) ? "" : s ? ` /* in ${sectionPath(s)} */` : " /* in no section */";
+  };
+  const blocks = (s: ISection | null) => keys.filter((k) => of(k) === s).map((k) => block(g, k, pos, mark(k)));
+  const out: string[] = [LEGEND, SECTIONS_LEGEND];
+  const outside = blocks(null);
+  if (outside.length) out.push(g.sections.length ? "/* Outside all sections */" : "/* Outside all sections: the map has none */", ...outside);
+  const walk = (ss: ISection[]): void => ss.forEach((s) => (out.push(sectionHeader(s), ...blocks(s)), walk(s.children ?? [])));
+  walk(g.sections);
+  return out.join("\n\n");
 }
 
 /**
@@ -185,7 +224,8 @@ function neighbourhood(g: Graph, k: string, depth: number): string {
   const where = component < 0 ? "isolated: no relations in the map"
     : `${found.length} of ${g.components[component].length} nodes in component ${component + 1}`;
   const head = `/* Neighbourhood of ${g.nodes.get(k)!.ref}, depth ${depth}: ${where} */`;
-  return [LEGEND, head, ...found.map((n) => block(g, n, pos, new Set(found)))].join("\n\n");
+  const inside = new Set(found);
+  return [LEGEND, head, ...found.map((n) => block(g, n, pos, (o) => (inside.has(o) ? "" : " /* outside */")))].join("\n\n");
 }
 
 const INCLUDE = /@include\(\s*["']?([^"')]+?)["']?\s*\)/g;
@@ -323,14 +363,20 @@ export const commands: Record<string, Command> = {
   },
 
   "map inspect": {
-    usage: "map inspect [TITLE] [--depth N]",
+    usage: "map inspect [TITLE] [--depth N] [--sections]",
     help: "Outline the map as Argdown: one block per argument or claim with all its relations, grouped by connected component, ranked breadth-first from the root claims; "
-      + "with TITLE ('Title', '[Title]'), only that node and the nodes within N relations of it (default 1), relations leading out of that neighbourhood marked /* outside */",
+      + "with TITLE ('Title', '[Title]'), only that node and the nodes within N relations of it (default 1), relations leading out of that neighbourhood marked /* outside */; "
+      + "with --sections, the nodes by the map's sections (/* Section: A > A1 */) instead of by component, relations into another section marked with its path",
     options: ["depth"],
+    flags: ["sections"],
     async run({ paths, positionals, options = {} }) {
       const g = await graph(paths.entrypoint);
       const depth = Number(options.depth ?? 1);
       if (!Number.isInteger(depth) || depth < 1) throw new UsageError(`--depth must be a positive integer, got ${options.depth}`);
+      if (options.sections) {
+        if (positionals.length || options.depth !== undefined) throw new UsageError("--sections outlines the whole map: it takes no TITLE or --depth");
+        return { ...report("map", "inspect", []), text: sectionOutline(g) };
+      }
       if (!positionals.length) {
         if (options.depth !== undefined) throw new UsageError("--depth needs a TITLE");
         return { ...report("map", "inspect", []), text: outline(g) };

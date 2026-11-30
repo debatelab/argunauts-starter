@@ -31,6 +31,9 @@ describe("bin/caa", () => {
     const err = await exec("harness/toolkit/bin/caa", ["corpus", "stats", "--limit", "3"]).catch((e) => e);
     expect(err.code).toBe(2);
     expect(err.stderr).toContain("--limit is not an option of corpus stats");
+    const flag = await exec("harness/toolkit/bin/caa", ["map", "stats", "--sections"]).catch((e) => e);
+    expect(flag.code).toBe(2);
+    expect(flag.stderr).toContain("--sections is not an option of map stats");
   });
 
   // Regression: qmd's update() checks and inserts outside one transaction, so processes
