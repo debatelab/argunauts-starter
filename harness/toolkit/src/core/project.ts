@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { argdown } from "@argdown/node";
+import { includesReconstructions, mapOnlyModel } from "../../argdown-plugins/map-sections-plugin.ts";
 import yaml from "js-yaml";
 import { UsageError, type Report, type Result } from "./diagnostics.ts";
 import { resolve, type Model } from "./standoff.ts";
@@ -99,16 +100,22 @@ export function loadAnnotation(file: string, p: Paths): Annotation {
 
 /**
  * Parses an Argdown file (following @include) into the Argdown model
- * (`arguments`, `statements`, `relations`). Extra `processes` steps run after
- * `build-model`. Throws UsageError if the file is missing; Argdown syntax
- * errors are returned in `exceptions`.
+ * (`arguments`, `statements`, `relations`, `sections`). Extra `processes` steps
+ * run after `build-model`. Throws UsageError if the file is missing; Argdown
+ * syntax errors are returned in `exceptions`.
+ *
+ * If the file includes reconstructions (`@include(arguments/…)`, i.e. it is an
+ * entrypoint like main.argdown), sections come from the map alone: see
+ * argdown-plugins/map-sections-plugin.ts (#16).
  */
 export async function loadArgdown(file: string, steps: string[] = [], extra: object = {}): Promise<any> {
   if (!existsSync(file)) throw new UsageError(`file not found: ${file}`);
+  const mapOnly = includesReconstructions(readFileSync(file, "utf8")) ? await mapOnlyModel(file) : undefined;
   return argdown.runAsync({
     inputPath: file,
-    process: ["load-file", "parse-input", "build-model", ...steps],
+    process: ["load-file", "parse-input", "build-model", ...(mapOnly ? ["map-sections"] : []), ...steps],
     logLevel: "error",
+    mapOnly,
     ...extra,
   } as any);
 }
