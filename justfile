@@ -87,8 +87,7 @@ map-export *args:
 map-stats *args:
     {{ caa }} map stats "$@"
 
-# Outline the map as Argdown: each argument and claim with all its relations, by connected component, root claims first;
-# with a title ('Title' or '[Title]'), only that node and its neighbours within --depth N relations (default 1)
+# Outline the map as Argdown, each argument and claim with all its relations: by connected component (root claims first), by the map's sections (--sections), or only one node ('Title' or '[Title]') and its neighbours within --depth N relations (default 1)
 map-inspect *args:
     {{ caa }} map inspect "$@"
 

@@ -7,7 +7,7 @@ description: Quickly navigate long Argdown files by searching and reading line r
 
 Assumes you understand Argdown syntax (claims `[Label]`, arguments `<Label>`, headings, reconstructions). Use your built-in tools: read a file (optionally a line range) and search a file for a regular expression, which returns matching lines with line numbers.
 
-Shortcut: roles granted the map-inspect recipe get the map as Argdown, one block per argument or claim with all its relations (both directions), grouped by connected component and ordered breadth-first from the root claims, with isolated nodes last (given a title, quoted, only that node and its neighbours; `--depth N` widens it); and roles granted the reconstruction-inspect recipe get the premise-conclusion structure of one argument. Use them instead of the manual steps below where you have them.
+Shortcut: roles granted the map-inspect recipe get the map as Argdown, one block per argument or claim with all its relations (both directions), grouped by connected component and ordered breadth-first from the root claims, with isolated nodes last (given a title, quoted, only that node and its neighbours; `--depth N` widens it; with `--sections`, the nodes by the map's sections instead, each under a comment `/* Section: A > A1 */` naming the section by its path of headings, relations into another section marked with that path); and roles granted the reconstruction-inspect recipe get the premise-conclusion structure of one argument. Use them instead of the manual steps below where you have them.
 
 ## 1. Orientation
 
