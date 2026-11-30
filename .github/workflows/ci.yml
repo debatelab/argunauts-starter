@@ -8,6 +8,8 @@ on:
 
 jobs:
   check:
+    # Not on the PRs of template-commit.yml: they change only TEMPLATE_COMMIT and are merged at once.
+    if: github.head_ref != 'bot/template-commit'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
