@@ -11,7 +11,7 @@
 # main requires pull requests (ruleset "main"), so the bot opens a PR from
 # bot/template-commit, squash-merges it at once and deletes the branch. Its
 # merge into main starts no workflows (GITHUB_TOKEN), so this does not
-# trigger itself; opening the PR does start ci, whose job skips these PRs.
+# trigger itself; ci ignores PRs that change only TEMPLATE_COMMIT.
 name: template-commit
 
 on:
