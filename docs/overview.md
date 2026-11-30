@@ -188,7 +188,7 @@ agentflow-beta TB
 
 | Step | Detail |
 |---|---|
-| Assess | Reads `work/spec.md`, `work/plan.md`, RFCs, the charter; gets a check snapshot from the review-lead; ticks or resets in-progress tasks |
+| Assess | Reads `work/spec.md`, `work/plan.md`, RFCs; gets a check snapshot from the review-lead; ticks or resets in-progress tasks. Creates a missing plan with `plan-init` and chooses the slicing ([§4](#4-milestones)); if a charter exists, applies its "Follow-ups for the Plan" not yet in the plan |
 | Delegate | Names the skills the task needs; after a cut-off report or red checks the task stays in progress and goes out again, split smaller |
 | Integrate | A task is done only on green checks or the review-lead's confirmation |
 | Update | Records decisions, review follow-ups and tooling feedback |
@@ -235,7 +235,7 @@ stateDiagram-v2
 | M1 | Coarse synopsis and a sections-only annotation file per corpus file; `synopsis-lint`, `annotation-lint`, `annotation-validate` green |
 | M2–M5 | One milestone per artifact of the first coverage target, in the profile's order (below), each with its validators |
 | M6 | `all-validate` green for the whole corpus |
-| M7 | As M6, and the review report answers every judgment question at baseline quality |
+| M7 | As M6, and the review report answers every judgment question at baseline quality; consolidation pass done, no Accumulation, Near-duplicates or Comment bulk flaw |
 | M8 | As M7, against the full spec |
 | R&lt;n&gt; | Opened by an accepted major review finding; closes when `all-validate` is green and the review-lead confirms the finding resolved |
 
