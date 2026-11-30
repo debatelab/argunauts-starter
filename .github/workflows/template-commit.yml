@@ -9,8 +9,9 @@
 # lands while the bot's PR is open is picked up by the next run.
 #
 # main requires pull requests (ruleset "main"), so the bot opens a PR from
-# bot/template-commit and squash-merges it at once. Merges with GITHUB_TOKEN
-# start no workflows, so this does not trigger itself or ci.
+# bot/template-commit, squash-merges it at once and deletes the branch. Its
+# merge into main starts no workflows (GITHUB_TOKEN), so this does not
+# trigger itself; opening the PR does start ci, whose job skips these PRs.
 name: template-commit
 
 on:
@@ -58,3 +59,4 @@ jobs:
                  --body "Automated by .github/workflows/template-commit.yml: TEMPLATE_COMMIT ← $sha."
           gh pr edit "$BRANCH" --title "chore: record template commit $short"
           gh pr merge "$BRANCH" --squash --subject "chore: record template commit $short" --body ""
+          git push origin --delete "$BRANCH" || true
