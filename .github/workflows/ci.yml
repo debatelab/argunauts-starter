@@ -5,11 +5,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Not for the PRs of template-commit.yml, which change only TEMPLATE_COMMIT and are merged at once:
+    # a run would start after the merge and fail without jobs.
+    paths-ignore: [TEMPLATE_COMMIT]
 
 jobs:
   check:
-    # Not on the PRs of template-commit.yml: they change only TEMPLATE_COMMIT and are merged at once.
-    if: github.head_ref != 'bot/template-commit'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
