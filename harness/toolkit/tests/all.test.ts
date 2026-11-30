@@ -429,6 +429,7 @@ describe("env doctor", () => {
     expect(r.check).toBe("doctor");
     expect(r.stats?.node).toBeTruthy();
     expect(r.stats?.template).toMatch(/^\d+\.\d+\.\d+$/);
+    if (r.stats?.templateCommit !== undefined) expect(r.stats.templateCommit).toMatch(/^[0-9a-f]{40}$/);
   });
 
   it("warns about empty keys of the providers models.yaml uses", () => {

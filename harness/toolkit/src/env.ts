@@ -29,6 +29,8 @@ export const commands: Record<string, Command> = {
       const versions: Record<string, string> = {};
       const template = fileURLToPath(new URL("../../../VERSION", import.meta.url)); // the template release this project started from
       if (existsSync(template)) versions.template = readFileSync(template, "utf8").trim();
+      const commit = fileURLToPath(new URL("../../../TEMPLATE_COMMIT", import.meta.url)); // the template commit it was copied from
+      if (existsSync(commit)) versions.templateCommit = readFileSync(commit, "utf8").trim();
       const error = (id: string, message: string) => results.push({ id: `doctor.${id}`, file: id, severity: "error", message });
 
       const node = process.versions.node;
