@@ -86,7 +86,7 @@ Devbox enables it on the first `devbox shell` (`git config core.hooksPath .githo
 
 ## Releases
 
-`VERSION` holds the template version (`just env-doctor` prints it), so a project created from the template knows its base. "Use this template" copies `main`, released or not, and no history, so `TEMPLATE_COMMIT` records the exact commit: after each push to `main`, [`template-commit.yml`](../.github/workflows/template-commit.yml) writes the SHA of `main`'s head into it and pushes a commit that changes only that file (pull before you branch). In a copy the workflow is skipped; `env-doctor` prints both as `template` and `templateCommit`. Versions follow semantic versioning; while it is `0.y.z`:
+`VERSION` holds the template version (`just env-doctor` prints it), so a project created from the template knows its base. "Use this template" copies `main`, released or not, and no history, so `TEMPLATE_COMMIT` records the exact commit: after each push to `main`, [`template-commit.yml`](../.github/workflows/template-commit.yml) writes into it the SHA of the last commit that changes anything else, and opens and squash-merges a PR (`chore: record template commit …`) that changes only that file, since `main` takes changes through PRs only (pull before you branch). In a copy the workflow is skipped; `env-doctor` prints both as `template` and `templateCommit`. Versions follow semantic versioning; while it is `0.y.z`:
 
 | Bump | When |
 |---|---|
