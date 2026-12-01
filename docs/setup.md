@@ -24,7 +24,7 @@ Ask everything in one message:
 | Is there a decision model for screens (`screening` in `models.yaml`)? | no |
 | Start the analysis interactively in opencode or unattended? | interactive |
 
-The profiles are described in `method/profiles/`. A corpus the size of `corpus/vaccines.md` (about 2,400 words) takes about an hour unattended.
+The profiles are described in `method/profiles/`. A corpus the size of the sample texts `corpus/varnholt-*.md` (about 2,000 words) takes about an hour unattended.
 
 ## 1. Create the repository
 
@@ -108,7 +108,7 @@ opencode regenerates its config (gitignored) from `models.yaml` at every start.
 
 ## 4. Put in the corpus
 
-1. Remove the sample text: `git rm corpus/vaccines.md`. Every `*.md` in `corpus/` is analysed.
+1. Remove the sample texts: `git rm corpus/varnholt-*.md`. Every `*.md` in `corpus/` is analysed.
 2. Convert each source document to one Markdown file, `corpus/<slug>.md` (lowercase, hyphens):
 
    | Rule | |
