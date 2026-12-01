@@ -30,7 +30,7 @@ Other checkouts install the new version at their next `devbox shell`.
 
 ## End-to-end run
 
-Runs the agents unattended on a fresh clone with a real model: the only test of prompts, skills, permissions and recipes together. Costs LLM requests; about an hour for `corpus/vaccines.md`.
+Runs the agents unattended on a fresh clone with a real model: the only test of prompts, skills, permissions and recipes together. Costs LLM requests; about an hour for the sample corpus.
 
 ```sh
 make -C harness/adapters/opencode-v2 e2e

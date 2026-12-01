@@ -34,7 +34,7 @@ Exit codes: `0` pass, `1` check failed, `2` wrong arguments or missing tool.
   "check": "lint",
   "passed": false,
   "results": [
-    { "id": "files.missing-annotation", "file": "corpus/vaccines.md",
+    { "id": "files.missing-annotation", "file": "corpus/varnholt-1-haverkamp.md",
       "severity": "error", "message": "no annotation file for this corpus file" }
   ],
   "summary": { "errors": 1, "warnings": 0, "infos": 0 }

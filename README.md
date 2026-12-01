@@ -67,7 +67,7 @@ The first `devbox shell` installs everything and takes a few minutes. `env-docto
 
 ### 4. Add your texts
 
-1. Delete the sample text: `rm corpus/vaccines.md`. Every `*.md` file in `corpus/` is analysed.
+1. Delete the sample texts: `rm corpus/varnholt-*.md`. Every `*.md` file in `corpus/` is analysed.
 2. Add one Markdown file per document, `corpus/<name>.md`: the exact source text, one paragraph per line, a blank line between paragraphs, `#` headings for title and sections.
 3. Normalize and check:
 
@@ -147,7 +147,7 @@ By default the governance-steward records breaking spec changes as RFCs in `work
 
 | Path | Contents |
 |---|---|
-| `corpus/` | Your source texts |
+| `corpus/` | Your source texts. The sample texts shipped here (`varnholt-*.md`, an exchange of op-eds on a congestion charge) are fictional, written as a test case for this template, released under CC0, and cite real studies. |
 | `work/` | The analysis: spec, plan, annotations, reconstructions |
 | `models.yaml` | LLM providers and models ([environment.md](docs/environment.md#models)) |
 | `method/` | Guidelines, schemas, templates and a worked example ([index](method/index.md)) |
