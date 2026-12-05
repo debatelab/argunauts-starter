@@ -30,6 +30,7 @@ source; a decision without a recorded answer fails it.
 
 - Chosen profile: <systematic | exegetic | constructive> (<YYYY-MM-DD>)
 - Corpus at onboarding time: <files in corpus/, one line on genre/size>
+- Map colours: none (mapper's choice, profile default) | "<their words>" → `spec.md ## Map Colours`
 
 ## Section Decisions
 

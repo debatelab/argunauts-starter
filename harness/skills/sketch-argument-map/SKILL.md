@@ -68,6 +68,8 @@ sharpened by `differentiate-theses`) and the annotations, and work *outward*.
    valence (`[MAP-GROUP-BY-VALENCE]`), and keep chains shallow
    (`[MAP-SHALLOW-NESTING]`) — introduce an intermediate node rather than deepen
    the nesting. See `[FILE-SKELETON]` for the file layout (`argdown-core.md`).
+   Set the tagging policy in the map header, if it is still empty, and tag
+   the nodes by it (`[MAP-TAGGING]`).
 
 7. **Validate.** Load the `validate-argdown` skill and run `just map-lint` and
    `just map-validate` (the sketch must at least parse and compile). CUE constraints

@@ -69,6 +69,10 @@ lines of `corpus/`.
 - screens? — run screens on a decision server (they run only if
   `models.yaml` names a `screening` model; default: yes)? Sets
   `screening.enabled` in the spec front matter.
+- colours? — any wish for what the map colours should show (e.g.
+  speaker, side, topic)? Default: none; the mapper chooses, starting from
+  the profile's default (`argdown-mapping.md` [MAP-TAGGING]), and may
+  revise the choice as the analysis develops. A wish fixes it in the spec.
 
 Check that provided source paths exist; if not, report and ask the
 principal to fix them before proceeding.
@@ -103,7 +107,7 @@ formalization milestones drop out). Ask:
   slice at a time, the whole corpus step by step, or a pilot slice first?
 
 Note answers verbatim. They become the charter's "Follow-ups for the
-Plan" (§3 step 6). The plan builds in no interaction with the principal:
+Plan" (§3 step 7). The plan builds in no interaction with the principal:
 a checkpoint the principal wants is a governance-steward task, not a
 meeting.
 
@@ -113,7 +117,7 @@ Rules that always hold:
 
 - **Framework zone is immutable.** Never edit anything above the
   `PARAMETER ZONE` comment in `work/spec.md` (except the boilerplate
-  note at the very top, step 7), nor subsections marked
+  note at the very top, step 8), nor subsections marked
   `FRAMEWORK (onboarding-immutable)` (e.g. `### Machine-checkable
   Constraints`, `## Alignment Requirements`). The validators always rule:
   the principal's choices steer content *within* the formal framework,
@@ -134,21 +138,26 @@ Procedure:
      the redraft materially reworks the principal's intent, show it and
      ask for confirmation (question tool) before landing it; a plain,
      faithful rewording you may land directly.
-2. **Sources** (skip if none): load the `compile-method-source` skill; one
+2. **Map colours** (skip if no wish): add a `## Map Colours` section at
+   the end of the parameter zone of `work/spec.md`: one or two sentences
+   stating what the colours show and, if the principal named them, which
+   groups get a colour tag (e.g. one tag per speaker). Without a wish the
+   spec has no such section (remove it when recompiling).
+3. **Sources** (skip if none): load the `compile-method-source` skill; one
    invocation per source. Ask the principal directly (question tool) to
    adjudicate extracted rules, conflicts, and missing diagnoses.
-3. **Consistency**: load the `check-spec-consistency` skill and check the
+4. **Consistency**: load the `check-spec-consistency` skill and check the
    compiled sections against *Alignment Requirements*. Show each conflict
    and your proposed wording to the principal (question tool) and land the
    wording they choose; note it in the charter's Section Decision row.
-4. Any Argdown snippet added to the spec must compile
+5. Any Argdown snippet added to the spec must compile
    (write it to `work/tmp/snippet.argdown`, run
    `just reconstruction-lint work/tmp/snippet.argdown`; fix or drop).
-5. **Front matter**: set `profile`, `approve_breaking_changes` and
+6. **Front matter**: set `profile`, `approve_breaking_changes` and
    `screening.enabled` in `work/spec.md`; check with `just spec-validate`.
-6. **Charter**: instantiate `work/rfcs/0000-project-charter.md` from
+7. **Charter**: instantiate `work/rfcs/0000-project-charter.md` from
    `method/templates/charter-template.md`: profile, corpus
-   note, the approval setting, one Section Decision row per section
+   note, the approval setting, the map colours answer, one Section Decision row per section
    (answer verbatim), one Compiled Sources entry per source, and the
    **Follow-ups for the Plan**: what this project changes in the profile's
    plan template, in the format the charter template gives (milestone
@@ -160,7 +169,7 @@ Procedure:
    - sources to compile later, or deferred extractions (Compiled Sources).
 
    Write "None." if the template stands as is.
-7. **Boilerplate note**: replace the HTML comment at the top of
+8. **Boilerplate note**: replace the HTML comment at the top of
    `work/spec.md` ("This boilerplate is a complete, valid
    specification …") with one line: `<!-- Tailored by onboarding; decisions
    and follow-ups in work/rfcs/0000-project-charter.md. Spec changes go
@@ -180,7 +189,7 @@ the charter's decisions. Ask for approval (one widget).
 Verify:
 
 1. `work/rfcs/0000-project-charter.md` has a Section Decision row for all
-   seven sections, a Compiled Sources entry for every source, and a
+   seven sections, the map colours answer, a Compiled Sources entry for every source, and a
    "Follow-ups for the Plan" section ("None." or entries, each a milestone
    change or a task line in plan.md format, with its basis).
 2. `check-spec-consistency` finds no inconsistent or ambiguous rule.

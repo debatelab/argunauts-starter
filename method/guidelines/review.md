@@ -54,6 +54,7 @@ Every point carries evidence (`corpus:line` against `work` file and ID).
 | Level mixing | Nodes that refer to other arguments or statements and could be recast on the object level; verdict hubs; bare verdicts marked or mapped as arguments or claims (`argdown-core.md` [CORE-OBJECT-LEVEL], [CORE-NO-BARE-VERDICTS]; `annotation.md` §6.1) |
 | Comment bulk | Comments and header notes with history, or outdated and superseded notes (`invariants.md` [LEAN-COMMENTS]) |
 | Stale state | Status labels (SKETCH, draft), open questions and notes that no longer match the artifacts: headers of `work/synopsis.md` and `work/reconstructions/*`, `work/plan.md`, `work/LESSONS_LEARNED.md` |
+| Tagging drift | Colour tags that break the `TAGGING POLICY` header of `map.argdown`: missing, several per node, unlisted, or a header that no longer describes the tags (`argdown-mapping.md` [MAP-TAGGING]) |
 | Label drift | Labels and titles no longer match what the text says |
 | Overclaiming | Plan or reports cite checks as green without their output |
 

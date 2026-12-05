@@ -1,6 +1,6 @@
 ---
 title: Argdown Mapping Conventions
-summary: "House rules for informal argument maps: argument nodes, groups, nesting, arrow orientation, valence."
+summary: "House rules for informal argument maps: argument nodes, groups, nesting, arrow orientation, valence, tagging and colour."
 audience: mappers
 ---
 
@@ -231,4 +231,52 @@ Bad:
   <+ [Tax revenue]
     <+ <Taxable sales>
     <- <Black market persists>
+```
+
+
+## [MAP-TAGGING] Tag nodes by one salient feature; keep the policy in the map header
+_Audience: mappers_
+
+Argdown colours a node by its first tag (`#tag`, or `#(two words)` for a tag with spaces). Use this to show one salient feature of the map at a glance. The **tagging policy** says which feature that is and which tags express it. It lives in the `TAGGING POLICY` comment at the top of `work/reconstructions/map.argdown`, and the mapper owns it.
+
+**Start from the profile default.** The shipped header says `Colour by: profile default` and names no tags. When you first sketch the map, replace it with the default for the spec's `profile` (front matter; `systematic` if absent), adjusted to the corpus, and the tags you will use:
+
+| Profile | Colour by | Tags, for example |
+|---|---|---|
+| exegetic | author or proponent of the move | `#haverkamp`, `#dalgaard` |
+| systematic | side on the key issue: which central claim the node ultimately supports; topic if the map has several key issues | `#pro-charge`, `#contra-charge` |
+| constructive | origin: found in the text, or added by the analyst | `#text`, `#added` |
+
+Don't colour by a node's own support or attack relation: Argdown already colours the edges.
+
+**Apply the policy.**
+- One colour tag per node, placed first; other tags (markers, filters) follow.
+- Nodes the feature doesn't fit stay untagged; don't restructure the map to tag them.
+- Tag only the defining line in `map.argdown`.
+- Name tags, not colours, in the header: Argdown assigns colours by tag order, so they shift.
+
+**Change the policy as the analysis develops:** retag the whole map and rewrite the header in one edit, and say so in your report.
+
+**The spec rules where it speaks.** A `## Map Colours` section in the spec (from onboarding) replaces the profile default; changing it goes the RFC route.
+
+Good:
+
+```argdown
+/* TAGGING POLICY
+   Colour by: author of the move
+   Colour tags: #haverkamp, #dalgaard
+*/
+
+[Charge]: Varnholt should introduce the congestion charge.
+
+<Unpriced externality>: Because each driver imposes uncharged costs on others, therefore @[Charge]. #haverkamp
+
+<Regressive burden>: Because a flat charge weighs most on low-income commuters, therefore not @[Charge]. #dalgaard
+```
+
+Bad:
+
+```argdown
+// Two colour tags, one of them after a working tag: the colour shows #todo, not the author.
+<Regressive burden>: Because a flat charge weighs most on low-income commuters, therefore not @[Charge]. #todo #dalgaard #haverkamp
 ```
