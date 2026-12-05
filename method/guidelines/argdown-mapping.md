@@ -250,15 +250,14 @@ Argdown colours a node by its first tag (`#tag`, or `#(two words)` for a tag wit
 Don't colour by a node's own support or attack relation: Argdown already colours the edges.
 
 **Apply the policy.**
-- One colour dimension at a time. Every tag listed for it is a *colour tag*.
-- A node carries at most one colour tag, as its first tag. Other tags (working markers, filters) come after it and are listed in the header under `Other tags`.
-- Neutral nodes carry no colour tag: claims shared by both sides, hub claims, nodes where the feature does not apply. Say in the header which nodes stay neutral. Don't restructure the map just to give a node a tag.
-- Put tags only on the node's defining line in `map.argdown`, never in argument files.
-- In the header, name the tags, not their colours. Argdown assigns the colours in the order the tags first occur in the file, so colours shift when tags are added, renamed or reordered.
+- One colour tag per node, placed first; other tags (markers, filters) follow.
+- Nodes the feature doesn't fit stay untagged; don't restructure the map to tag them.
+- Tag only the defining line in `map.argdown`.
+- Name tags, not colours, in the header: Argdown assigns colours by tag order, so they shift.
 
-**Change the policy as the analysis develops.** You may re-purpose or redefine the tags, for example from author to topic once the topics turn out to be the more telling feature. Retag the whole map in one pass, and rewrite the header in the same edit. The header states the current policy only (`invariants.md` [LEAN-COMMENTS]). Note the change in your report; an RFC is needed only if the new colouring expresses a major interpretive decision (spec, *Documentation*).
+**Change the policy as the analysis develops:** retag the whole map and rewrite the header in one edit, and say so in your report.
 
-**The spec rules where it speaks.** Usually the spec says nothing about tags. If it has a `## Map Colours` section (onboarding writes one when the principal states a wish, for example colour by speaker), it replaces the profile default, the header must conform to it, and changing the policy is a spec change (RFC route).
+**The spec rules where it speaks.** A `## Map Colours` section in the spec (from onboarding) replaces the profile default; changing it goes the RFC route.
 
 Good:
 
