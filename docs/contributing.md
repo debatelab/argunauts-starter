@@ -82,7 +82,7 @@ Devbox enables it on the first `devbox shell` (`git config core.hooksPath .githo
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests, on Linux, without API keys: `env-doctor`, toolkit tests, `all-validate` on the example, adapters lint, `probe`, and finally a check that nothing generated changed. `work/` is not checked; a project in progress is not expected to pass.
+`.github/workflows/ci.yml` runs on pull requests, on Linux, without API keys: `env-doctor`, toolkit tests, `all-validate` on the example, adapters lint, `probe`, and finally a check that nothing generated changed. `work/` is not checked; a project in progress is not expected to pass.
 
 ## Releases
 

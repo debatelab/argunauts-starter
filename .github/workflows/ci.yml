@@ -1,9 +1,9 @@
 # Offline checks on Linux, no API keys; work/ is not checked (docs/contributing.md).
 name: ci
 
+# Pull requests only: main takes changes through PRs (ruleset "main"), so a run on the push to main
+# would check the same tree again.
 on:
-  push:
-    branches: [main]
   pull_request:
     # Not for the PRs of template-commit.yml, which change only TEMPLATE_COMMIT and are merged at once:
     # a run would start after the merge and fail without jobs.
