@@ -265,8 +265,6 @@ Good:
 /* TAGGING POLICY
    Colour by: author of the move
    Colour tags: #haverkamp, #dalgaard
-   Neutral: central claims (both authors assert or deny them)
-   Other tags: none
 */
 
 [Charge]: Varnholt should introduce the congestion charge.
