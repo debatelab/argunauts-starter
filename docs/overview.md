@@ -303,7 +303,7 @@ Support and attack run between any two arguments or claims, in either direction:
 |---|---|---|---|
 | Synopsis | `work/synopsis.md` | Summary of the corpus's argumentation | skill [draft-synopsis](../harness/skills/draft-synopsis/SKILL.md) |
 | Annotations | `work/annotations/<doc>.yml` | Section `S-`, argument `A-`, claim `C-`: a regex span with supports and attacks | [annotation.md](../method/guidelines/annotation.md) |
-| Map | `work/reconstructions/map.argdown` | Claim `[…]`, argument `<…>`, support `+>`, attack `->`, groups | [argdown-mapping.md](../method/guidelines/argdown-mapping.md) |
+| Map | `work/reconstructions/map.argdown` | Claim `[…]`, argument `<…>`, support `+>`, attack `->`, groups, colour tags (policy in the map header) | [argdown-mapping.md](../method/guidelines/argdown-mapping.md) |
 | Reconstructions | `work/reconstructions/arguments/*.argdown` | Numbered premises and conclusions, inferences, SMT-LIB formalizations | [argdown-reconstruction.md](../method/guidelines/argdown-reconstruction.md) |
 
 ### 6. Framework of reference
@@ -474,7 +474,7 @@ flowchart LR
 
 | File | Sets | Set by | During the run |
 |---|---|---|---|
-| `work/spec.md` | Goals, attribute targets, rationality standard; front matter `profile`, `formalize`, `approve_breaking_changes`, `screening` | shipped (systematic), onboarding, or you | governance-steward, through RFCs ([§9](#9-changing-the-spec)) |
+| `work/spec.md` | Goals, attribute targets, rationality standard; optional `## Map Colours`; front matter `profile`, `formalize`, `approve_breaking_changes`, `screening` | shipped (systematic), onboarding, or you | governance-steward, through RFCs ([§9](#9-changing-the-spec)) |
 | `work/plan.md` | Milestones, tasks, slicing | the profile's template via `plan-init`, your own plan, charter follow-ups | project-manager, freely; milestones must track the spec |
 | `work/constraints/*.cue` | Project-specific checks on map and annotations | governance-steward | governance-steward |
 | `models.yaml` (or `models.local.yaml`) | Providers, models, model per role | you | — ([environment.md](environment.md#models)) |
@@ -521,6 +521,7 @@ sequenceDiagram
 |---|---|---|
 | Clarifying | Sharper wording, examples, explicit assumptions | governance-steward edits the spec |
 | Breaking | New goals, attribute targets or rationality standard | RFC; your approval only if `approve_breaking_changes: true` |
+| Not a spec change | Tagging policy: what map colours show | The mapper rewrites the `TAGGING POLICY` header in `map.argdown`; through an RFC only if the spec has a `## Map Colours` section ([argdown-mapping.md](../method/guidelines/argdown-mapping.md) [MAP-TAGGING]) |
 
 After content work has started, onboarding decisions change through the RFC route, not by running onboarding again ([invariants.md §4](../method/guidelines/invariants.md)).
 
