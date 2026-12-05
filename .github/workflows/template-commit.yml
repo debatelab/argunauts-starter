@@ -11,7 +11,10 @@
 # main requires pull requests (ruleset "main"), so the bot opens a PR from
 # bot/template-commit, squash-merges it at once and deletes the branch. Its
 # merge into main starts no workflows (GITHUB_TOKEN), so this does not
-# trigger itself; ci ignores PRs that change only TEMPLATE_COMMIT.
+# trigger itself; ci ignores PRs that change only TEMPLATE_COMMIT. Since ci
+# never reports on the bot's PR, the bot posts the status `check` itself,
+# which the ruleset may require, after verifying that the PR changes only
+# TEMPLATE_COMMIT.
 name: template-commit
 
 on:
@@ -25,6 +28,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 jobs:
   record:
@@ -53,10 +57,17 @@ jobs:
           git switch -C "$BRANCH"
           git add TEMPLATE_COMMIT
           git commit -m "chore: record template commit $short"
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          if [ "$changed" != "TEMPLATE_COMMIT" ]; then
+            echo "bot commit changes more than TEMPLATE_COMMIT: $changed"; exit 1
+          fi
           git push --force origin "$BRANCH"
           gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -qx OPEN \
             || gh pr create --base main --head "$BRANCH" --title "chore: record template commit $short" \
                  --body "Automated by .github/workflows/template-commit.yml: TEMPLATE_COMMIT ← $sha."
           gh pr edit "$BRANCH" --title "chore: record template commit $short"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" \
+            -f state=success -f context=check \
+            -f description="Only TEMPLATE_COMMIT changed; ci does not check it." >/dev/null
           gh pr merge "$BRANCH" --squash --subject "chore: record template commit $short" --body ""
           git push origin --delete "$BRANCH" || true
