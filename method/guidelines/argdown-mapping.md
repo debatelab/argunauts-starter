@@ -239,7 +239,7 @@ _Audience: mappers_
 
 Argdown colours a node by its first tag (`#tag`, or `#(two words)` for a tag with spaces). Use this to show one salient feature of the map at a glance. The **tagging policy** says which feature that is and which tags express it. It lives in the `TAGGING POLICY` comment at the top of `work/reconstructions/map.argdown`, and the mapper owns it.
 
-**Start from the profile default.** When the header is empty, fill it in when you first sketch the map. Start from the default for the spec's `profile` (front matter; `systematic` if absent) and adjust it to the corpus:
+**Start from the profile default.** The shipped header says `Colour by: profile default` and names no tags. When you first sketch the map, replace it with the default for the spec's `profile` (front matter; `systematic` if absent), adjusted to the corpus, and the tags you will use:
 
 | Profile | Colour by | Tags, for example |
 |---|---|---|
@@ -258,7 +258,7 @@ Don't colour by a node's own support or attack relation: Argdown already colours
 
 **Change the policy as the analysis develops.** You may re-purpose or redefine the tags, for example from author to topic once the topics turn out to be the more telling feature. Retag the whole map in one pass, and rewrite the header in the same edit. The header states the current policy only (`invariants.md` [LEAN-COMMENTS]). Note the change in your report; an RFC is needed only if the new colouring expresses a major interpretive decision (spec, *Documentation*).
 
-**The spec rules where it speaks.** Usually the spec says nothing about tags. If it does, for example because the principal asked for colour by speaker, the header must conform to it, and changing the policy is a spec change (RFC route).
+**The spec rules where it speaks.** Usually the spec says nothing about tags. If it has a `## Map Colours` section (onboarding writes one when the principal states a wish, for example colour by speaker), it replaces the profile default, the header must conform to it, and changing the policy is a spec change (RFC route).
 
 Good:
 

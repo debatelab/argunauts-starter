@@ -5,8 +5,8 @@
 */
 
 /* TAGGING POLICY (mapper; argdown-mapping.md [MAP-TAGGING])
-   Colour by: (not set: fill in from the profile default when sketching the map)
-   Colour tags:
+   Colour by: profile default (spec front matter `profile`)
+   Colour tags: (set when sketching the map)
    Neutral:
    Other tags:
 */
