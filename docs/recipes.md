@@ -51,7 +51,7 @@ Exit codes: `0` pass, `1` check failed, `2` wrong arguments or missing tool.
 
 A showcase release publishes one CAA state for the gallery (RFC 0015). Requires a public GitHub repository.
 
-1. Copy `method/templates/showcase.yaml` to the repository root, fill it in, commit it with `work/` and `runs/`.
+1. Copy `method/templates/showcase.yaml` to the repository root, fill it in, commit it with `work/` and `runs/`. If the README links to the analysis on the Atlas, point that link at `showcase-<n>` in the same commit: the page address depends only on the tag name, so it can be set before tagging.
 2. `git tag showcase-<n>` (next free number).
 3. `just showcase-export`. Refuses uncommitted changes in `corpus/`, `work/`, `runs/`, `showcase.yaml`, and a `HEAD` without exactly one `showcase-<n>` tag. Failing checks are recorded, not refused.
 4. `git push origin showcase-<n>` and `gh release create showcase-<n> showcase.tar.gz`.
