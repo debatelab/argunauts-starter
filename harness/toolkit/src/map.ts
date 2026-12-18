@@ -327,9 +327,9 @@ export const commands: Record<string, Command> = {
         selection = { selectedSections: titles };
         name = `map-${wanted.join("-").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
       }
-      // Argdown's svg pipeline plus export-png; density 72 = the SVG's natural size.
+      // Argdown's svg pipeline plus export-png; density 144 = 4x the natural width (density scales each side by (d/72)^2), so agents can read node text.
       const steps = ["build-map", "transform-closed-groups", "colorize", "export-dot", "export-svg", "export-png"];
-      const m = await loadArgdown(paths.entrypoint, steps, { selection, image: { density: 72 } });
+      const m = await loadArgdown(paths.entrypoint, steps, { selection, image: { density: 144 } });
       const results: Result[] = (m.exceptions ?? []).map((e: any) => ({ id: "argdown.syntax", file: paths.entrypoint, line: e.startLine, severity: "error", message: e.message }));
       if (m.png) {
         const file = join(paths.root, "tmp", `${name}.png`);
